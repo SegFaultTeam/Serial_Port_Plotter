@@ -1,3 +1,4 @@
+using System;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using LiveChartsCore.Defaults;
@@ -7,18 +8,22 @@ using SkiaSharp;
 
 namespace AvaloniaSerDem.ViewModels;
 
-public class SensorViewModel : ObservableObject
+public partial class SensorViewModel : ObservableObject
 {
     private const int MaxPoints = 130;
     public string Name { get; }
     public ObservableCollection<ObservablePoint> Points { get; }
     public LineSeries<ObservablePoint> Series { get; }
+    public string Code { get; }
+    public event Action<SensorViewModel>? Selected;
+    [ObservableProperty]
+    private bool _isSelected = false;
 
-    public SensorViewModel(string name, SKColor color)
+    public SensorViewModel(string name, SKColor color, string code)
     {
         this.Name = name;
         this.Points = new();
-
+        this.Code = code;
         this.Series = new()
         {
             Values = Points,
@@ -26,12 +31,13 @@ public class SensorViewModel : ObservableObject
 
             GeometrySize = 0,
             Fill = null,
-
+            IsVisible = IsSelected,
             LineSmoothness = 0,
             Stroke = new SolidColorPaint(color)
             {
                 StrokeThickness = 2
             }
+
         };
 
     }
@@ -43,6 +49,13 @@ public class SensorViewModel : ObservableObject
         if (Points.Count > MaxPoints)
         {
             Points.RemoveAt(0);
+        }
+    }
+
+    partial void OnIsSelectedChanged(bool value) {
+        Series.IsVisible = value;
+        if(value) {
+            Selected?.Invoke(this);
         }
     }
 }

@@ -64,10 +64,18 @@ public partial class MainViewModel : ViewModelBase
 
     public MainViewModel()
     {
-        _sensors[typeof(TemperatureSample)] = new SensorViewModel("Temperature", SKColors.DarkOrange);
-        _sensors[typeof(UltrasonicSample)] = new SensorViewModel("Ultrasonic", SKColors.Green);
-        _sensors[typeof(LightSample)] = new SensorViewModel("Light", SKColors.Orange);
+        _sensors[typeof(TemperatureSample)] = new SensorViewModel("Temperature", SKColors.DarkOrange, "T");
+        _sensors[typeof(UltrasonicSample)] = new SensorViewModel("Ultrasonic", SKColors.Green, "U");
+        _sensors[typeof(LightSample)] = new SensorViewModel("Light", SKColors.Orange, "L");
+        _sensors[typeof(LightSample)].IsSelected = true;
+
+
+        foreach(var sensor in _sensors.Values) {
+            sensor.Selected += OnSensorSelected;
+        }
+
         Series = _sensors.Values.Select(s => (ISeries)s.Series).ToArray();
+
         _device.ErrorOccurred += OnConnectionError;
         _device.SampleReceived += OnSampleReceived;
         RefreshPorts();
@@ -88,6 +96,8 @@ public partial class MainViewModel : ViewModelBase
         {
             AvailablePorts.Add(port);
         }
+
+        AvailablePorts.Add("/tmp/ttyPICO");
     }
 
     [RelayCommand]
