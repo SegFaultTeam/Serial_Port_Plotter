@@ -48,3 +48,18 @@ if (${ENABLE_WIFI} AND PICO_CYW43_SUPPORTED)
     add_compile_definitions(WIFI)
     target_link_libraries(${PROJECT_NAME} pico_cyw43_arch_none)
 endif ()
+
+# Flash with picotool: `cmake --preset e && cd build && ninja load`
+find_program(PICOTOOL_EXECUTABLE picotool)
+
+if (PICOTOOL_EXECUTABLE)
+    add_custom_target(load
+        COMMAND ${PICOTOOL_EXECUTABLE} load -f -x $<TARGET_FILE_DIR:${PROJECT}>/${PROJECT}.uf2
+        DEPENDS ${PROJECT}
+        COMMENT "Loading ${PROJECT}.uf2 to Pico"
+        USES_TERMINAL
+        VERBATIM
+    )
+else ()
+    message(WARNING "picotool was not found: target 'load' will not be available")
+endif ()
