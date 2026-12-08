@@ -55,6 +55,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private bool _ledOn;
 
+    public IEnumerable<SensorViewModel> Sensors => _sensors.Values;
     // Plotter
 
     public ISeries[] Series { get; }
@@ -70,7 +71,8 @@ public partial class MainViewModel : ViewModelBase
         _sensors[typeof(LightSample)].IsSelected = true;
 
 
-        foreach(var sensor in _sensors.Values) {
+        foreach (var sensor in _sensors.Values)
+        {
             sensor.Selected += OnSensorSelected;
         }
 
@@ -96,8 +98,6 @@ public partial class MainViewModel : ViewModelBase
         {
             AvailablePorts.Add(port);
         }
-
-        AvailablePorts.Add("/tmp/ttyPICO");
     }
 
     [RelayCommand]
@@ -134,7 +134,9 @@ public partial class MainViewModel : ViewModelBase
             {
                 StatusConnections = "Connecting...";
                 await _device.ConnectAsync(SelectedPort, SelectedBaudRate);
-            } catch(TimeoutException) {
+            }
+            catch (TimeoutException)
+            {
                 ErrorMessage = "Handshake had been rejected";
                 StatusConnections = "";
                 return;
@@ -195,5 +197,22 @@ public partial class MainViewModel : ViewModelBase
 
         });
     }
+    private void OnSensorSelected(SensorViewModel sensor)
+    {
+        if (!IsConnected) return;
 
+
+        try
+        {
+            _device.ChangeSensor(sensor.Code);
+        }
+        catch (IOException ex)
+        {
+            ErrorMessage = ex.Message;
+        }
+        catch (InvalidOperationException ex)
+        {
+            ErrorMessage = ex.Message;
+        }
+    }
 }

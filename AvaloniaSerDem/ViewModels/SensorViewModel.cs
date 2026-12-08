@@ -52,9 +52,11 @@ public partial class SensorViewModel : ObservableObject
         }
     }
 
-    partial void OnIsSelectedChanged(bool value) {
+    partial void OnIsSelectedChanged(bool value)
+    {
         Series.IsVisible = value;
-        if(value) {
+        if (value)
+        {
             Selected?.Invoke(this);
         }
     }

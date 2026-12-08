@@ -5,7 +5,8 @@ using AvaloniaSerDem.Models;
 
 namespace AvaloniaSerDem.Services;
 
-public class PicoDevice : IDisposable {
+public class PicoDevice : IDisposable
+{
     private const string ToSendMagic = "'";
     private const string StartingSensor = "L";
     private const int HandshakeTimeoutSecs = 2;
@@ -16,7 +17,8 @@ public class PicoDevice : IDisposable {
     public event Action<Sample>? SampleReceived;
     public event Action<Exception>? ErrorOccurred;
 
-    public PicoDevice() {
+    public PicoDevice()
+    {
         _connection = new();
         _factory = new();
 
@@ -43,7 +45,8 @@ public class PicoDevice : IDisposable {
             throw;
         }
 
-        catch(TimeoutException) {
+        catch (TimeoutException)
+        {
             _connection.Close();
             throw;
         }
@@ -71,10 +74,14 @@ public class PicoDevice : IDisposable {
     {
 
     }
-    public void LedOff() {
+    public void LedOff()
+    {
 
     }
 
+    public void ChangeSensor(string code) {
+        _connection.Send(code);
+    }
     public void Dispose()
     {
         Disconnect();
@@ -83,8 +90,10 @@ public class PicoDevice : IDisposable {
     private void OnLineReceived(string line)
     {
         var localTask = _task;
-        if(localTask != null) {
-            if (line.StartsWith(ExpectedHandshakeMagic)) {
+        if (localTask != null)
+        {
+            if (line.StartsWith(ExpectedHandshakeMagic))
+            {
                 localTask.TrySetResult(line);
             }
             return;
@@ -98,7 +107,8 @@ public class PicoDevice : IDisposable {
         SampleReceived?.Invoke(sample);
     }
 
-    private void OnErrorOccurred(Exception ex) {
+    private void OnErrorOccurred(Exception ex)
+    {
         ErrorOccurred?.Invoke(ex);
     }
 }
