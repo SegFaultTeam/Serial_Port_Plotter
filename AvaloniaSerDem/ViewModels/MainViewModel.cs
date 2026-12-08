@@ -1,36 +1,38 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace AvaloniaSerDem.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
-    [ObservableCollection]
-    private List<string> serialPortConnection_;
+
+    public ObservableCollection<string> AvailablePorts { get; } = new();
 
     [ObservableProperty]
-    private string baudrateInput_;
+    private string _selectedPort = "";
 
-    [ObservableCollection]
-    private List<string> sensors_;
 
     [ObservableProperty]
-    private string statusConnections_;
+    private string _baudrateInput = "";
+
+    public ObservableCollection<string> Sensors { get; } = new();
 
     [ObservableProperty]
-    private string errorMessage_;
+    private string _statusConnections = "";
 
     [ObservableProperty]
-    private string errorMessage_;
+    private string _errorMessage = "";
+
 
     [ObservableProperty]
-    private string currentMode_;
+    private string _currentMode = "";
 
     [ObservableProperty]
 
-    private bool connectionBeingProcessed_;
+    private bool _connectionBeingProcessed;
 
     [ObservableProperty]
-    private bool ledOn_;
+    private bool _ledOn;
 
 
 }
