@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Threading;
 using AvaloniaSerDem.Models;
@@ -18,11 +19,9 @@ namespace AvaloniaSerDem.ViewModels;
 public partial class MainViewModel : ViewModelBase
 {
 
-    private readonly SerialConnection _serialConnection = new();
-    private readonly SampleFactory _sampleFactory = new();
 
 
-
+    private readonly PicoDevice _device = new();
     private readonly Dictionary<Type, SensorViewModel> _sensors = new();
     private readonly Stopwatch _clock = new();
     public ObservableCollection<string> AvailablePorts { get; } = new();
@@ -68,9 +67,9 @@ public partial class MainViewModel : ViewModelBase
         _sensors[typeof(TemperatureSample)] = new SensorViewModel("Temperature", SKColors.DarkOrange);
         _sensors[typeof(UltrasonicSample)] = new SensorViewModel("Ultrasonic", SKColors.Green);
         _sensors[typeof(LightSample)] = new SensorViewModel("Light", SKColors.Orange);
-        _serialConnection.ErrorOccurred += OnConnectionError;
-        _serialConnection.LineReceived += OnLineReceived;
         Series = _sensors.Values.Select(s => (ISeries)s.Series).ToArray();
+        _device.ErrorOccurred += OnConnectionError;
+        _device.SampleReceived += OnSampleReceived;
         RefreshPorts();
 
     }
@@ -92,7 +91,7 @@ public partial class MainViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void Connect()
+    private async Task Connect()
     {
         if (string.IsNullOrWhiteSpace(SelectedPort))
         {
@@ -106,15 +105,30 @@ public partial class MainViewModel : ViewModelBase
             return;
         }
 
-        if(SelectedBaudRate <= 0) {
+        if (SelectedBaudRate <= 0)
+        {
             ErrorMessage = "Baud rate must be greater than zero";
             return;
         }
 
         try
         {
-                       _clock.Restart();
-            _serialConnection.Open(SelectedPort, SelectedBaudRate);
+            foreach (var sensor in _sensors)
+            {
+                sensor.Value.Points.Clear();
+            }
+
+
+            _clock.Restart();
+            try
+            {
+                StatusConnections = "Connecting...";
+                await _device.ConnectAsync(SelectedPort, SelectedBaudRate);
+            } catch(TimeoutException) {
+                ErrorMessage = "Handshake had been rejected";
+                StatusConnections = "";
+                return;
+            }
             IsConnected = true;
             ErrorMessage = "";
             StatusConnections = "Connected";
@@ -124,17 +138,19 @@ public partial class MainViewModel : ViewModelBase
         catch (UnauthorizedAccessException)
         {
             ErrorMessage = "Port is not accessible.";
+            StatusConnections = "Disconnected";
         }
         catch (IOException ex)
         {
             ErrorMessage = ex.Message;
+            StatusConnections = "Disconnected";
         }
     }
 
     [RelayCommand]
     private void Disconnect()
     {
-        _serialConnection.Close();
+        _device.Disconnect();
         IsConnected = false;
         StatusConnections = "Disconnected";
     }
@@ -147,19 +163,18 @@ public partial class MainViewModel : ViewModelBase
             ErrorMessage = ex.Message;
             IsConnected = false;
             StatusConnections = "Connection lost";
-            _serialConnection.Close();
+            _device.Disconnect();
         });
 
     }
-    private void OnLineReceived(string line)
+    private void OnSampleReceived(Sample sample)
     {
-        var sample = _sampleFactory.Create(line);
-        if (sample == null) return;
         double time = _clock.Elapsed.TotalSeconds;
 
         Dispatcher.UIThread.Post(() =>
         {
-            if(_sensors.TryGetValue(sample.GetType(), out var sensor)) {
+            if (_sensors.TryGetValue(sample.GetType(), out var sensor))
+            {
                 sensor.AddSample(time, sample.RawValue);
             }
             RecentSamples.Add($"{sample.SensorName}: {sample.RawValue}");
