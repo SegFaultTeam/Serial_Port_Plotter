@@ -1,18 +1,27 @@
-#include <cstdio>
+#include <array>
+#include <hardware/gpio.h>
+#include <memory>
+#include <pico/stdio_usb.h>
+#include <utility>
+#include "dht.h"
 #include "pico/stdlib.h"
-
+#include "sensors.hpp"
+#include "ultrasonic.hpp"
+#include "ldr.hpp"
+#include "dht.hpp"
+#include "UsbHost.hpp"
 int main() {
     stdio_init_all();
-
-    gpio_init(PICO_DEFAULT_LED_PIN);
-    gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
-
-    while (true) {
-        int c = getchar_timeout_us(0);
-        if (c != PICO_ERROR_TIMEOUT) {
-            printf("echo: %c\n", c);
-        }
-        gpio_xor_mask(1u << PICO_DEFAULT_LED_PIN);
-        sleep_ms(250);
-    }
+    while (!stdio_usb_connected()) tight_loop_contents();
+    std::array<std::unique_ptr<ISensor>, 3> Sensors_List = {
+        std::make_unique<Ldr>(0, 26),
+        std::make_unique<DhtSensor>(DHT22, 15),
+        std::make_unique<HSsensor>(13, 14, 200),
+    };
+    for (auto &v : Sensors_List) 
+        v->init();
+    gpio_init(1);
+    gpio_set_dir(1, true);
+    UsbHost app{std::move(Sensors_List), 1};
+    app.run();
 }

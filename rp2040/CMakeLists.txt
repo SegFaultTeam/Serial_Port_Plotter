@@ -34,10 +34,12 @@ pico_sdk_init()
 
 add_compile_options(-Wall -Wno-format -Wno-unused-function -Wno-maybe-uninitialized)
 
-file(GLOB SOURCES "*.h" "*.c" "*.cpp" "*.hpp")
+file(GLOB SOURCES CONFIGURE_DEPENDS "*.h" "*.c" "*.cpp" "*.hpp" "sensors/src/*.cpp" "UsbHost/src/*.cpp")
 add_executable(${PROJECT} ${SOURCES})
+target_include_directories(${PROJECT} PRIVATE sensors/include UsbHost/include)
 
-target_link_libraries(${PROJECT} pico_stdlib)
+add_subdirectory(ext/pico_dht/dht)
+target_link_libraries(${PROJECT} pico_stdlib hardware_adc hardware_dma dht pico_float)
 
 pico_add_extra_outputs(${PROJECT})
 

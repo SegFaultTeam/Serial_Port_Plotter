@@ -1,0 +1,18 @@
+#include "sensors.hpp"
+#include <array>
+#include <cstdint>
+#include <memory>
+#include <pico/types.h>
+#include "UsbHostConf.hpp"
+class UsbHost{
+    std::array<std::unique_ptr<ISensor>, 3> Sensors_List;
+    UsbConnectionStates connected_status = UsbConnectionStates::NOT_CONNECTED;
+    uint8_t active_channel{0};
+    bool choose_ch(char ch);
+    uint32_t time_for_sampling();
+    absolute_time_t saved_time_stamp;
+    uint8_t led_pin;
+public:
+    UsbHost(std::array<std::unique_ptr<ISensor>, 3> &&Sensors_List, uint8_t led_pin);
+    void run();  
+};

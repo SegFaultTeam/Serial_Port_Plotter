@@ -1,0 +1,3 @@
+[submodule "rp2040/pico_dht"]
+	path = rp2040/pico_dht
+	url = https://github.com/vmilea/pico_dht
