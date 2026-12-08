@@ -13,6 +13,7 @@ public class SerialConnection : IDisposable
     private CancellationTokenSource? _cts;
     private Task? _readTask;
 
+    private readonly object _sync = new();
 
     public bool IsOpen
     {
@@ -27,45 +28,96 @@ public class SerialConnection : IDisposable
 
     public void Open(string portName, int baudRate)
     {
-        if (IsOpen)
+        lock (_sync)
         {
-            Close();
+            if (IsOpen)
+            {
+                Close();
+            }
+
+            _port = new SerialPort(portName, baudRate);
+            _port.NewLine = "\n";
+            _port.ReadTimeout = 500;
+            _port.WriteTimeout = 500;
+            _port.DtrEnable = true;
+
+            _port.Open();
+
+            _port.DiscardInBuffer();
+
+            _cts = new CancellationTokenSource();
+            var cts = _cts;
+            var port = _port;
+            _readTask = Task.Run(() => ReadLoop(cts.Token, port));
         }
-
-        _port = new SerialPort(portName, baudRate);
-        _port.NewLine = "\n";
-        _port.ReadTimeout = 500;
-        _port.DtrEnable = true;
-
-        _port.Open();
-
-        _port.DiscardInBuffer();
-
-        _cts = new CancellationTokenSource();
-
-        _readTask = Task.Run(() => ReadLoop(_cts.Token));
     }
 
     public void Close()
     {
-        _cts?.Cancel();
-        _readTask?.Wait(TimeSpan.FromSeconds(1));
-        _port?.Close();
-        _port?.Dispose();
-        _cts?.Dispose();
+        SerialPort? port = null;
+        CancellationTokenSource? cts = null;
+        Task? task = null;
+        lock (_sync)
+        {
+            port = _port;
+            cts = _cts;
+            task = _readTask;
+            _port = null;
+            _readTask = null;
+            _cts = null;
 
-        _port = null;
-        _cts = null;
-        _readTask = null;
+        }
+        if (port == null)
+        {
+            return;
+        }
+        cts?.Cancel();
+        task?.Wait(TimeSpan.FromSeconds(1));
+
+        try
+        {
+            port?.DiscardOutBuffer();
+
+        }
+        catch (Exception)
+        {
+
+        }
+        try
+        {
+            port?.Close();
+        }
+        catch (Exception)
+        {
+
+        }
+        try
+        {
+            port?.Dispose();
+        }
+        catch (Exception)
+        {
+
+        }
+        try
+        {
+            cts?.Dispose();
+        } catch(Exception) {
+
+        }
+
+
+
     }
 
     public void Send(string message)
     {
-        if (_port == null || !IsOpen)
+        var port = _port;
+        if (port == null || !IsOpen)
         {
             throw new InvalidOperationException("Port is not open");
         }
-        _port.WriteLine(message);
+        port.WriteLine(message);
     }
 
     public void Dispose()
@@ -73,14 +125,14 @@ public class SerialConnection : IDisposable
         Close();
     }
 
-    private void ReadLoop(CancellationToken token)
+    private void ReadLoop(CancellationToken token, SerialPort port)
     {
 
         while (!token.IsCancellationRequested)
         {
             try
             {
-                string? line = _port?.ReadLine();
+                string? line = port?.ReadLine();
                 if (line == null) continue;
                 LineReceived?.Invoke(line);
 
@@ -108,7 +160,6 @@ public class SerialConnection : IDisposable
                     return;
                 }
             }
-
         }
     }
 }

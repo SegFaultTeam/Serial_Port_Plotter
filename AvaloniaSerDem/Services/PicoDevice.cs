@@ -8,7 +8,6 @@ namespace AvaloniaSerDem.Services;
 public class PicoDevice : IDisposable
 {
     private const string ToSendMagic = "'";
-    private const string StartingSensor = "L";
     private const int HandshakeTimeoutSecs = 2;
     private const string ExpectedHandshakeMagic = "r";
     private readonly SerialConnection _connection;
@@ -28,26 +27,20 @@ public class PicoDevice : IDisposable
 
     }
 
-    public async Task ConnectAsync(string port, int baudrate)
+    public async Task ConnectAsync(string port, int baudrate, string sensorCode)
     {
 
-        _connection.Open(port, baudrate);
+        await Task.Run(() => _connection.Open(port, baudrate));
         _task = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
         try
         {
-            _connection.Send(ToSendMagic);
+            await Task.Run(() => _connection.Send(ToSendMagic));
             await _task.Task.WaitAsync(TimeSpan.FromSeconds(HandshakeTimeoutSecs));
-            _connection.Send(StartingSensor);
+            await Task.Run(() => _connection.Send(sensorCode));
         }
-        catch (IOException)
+        catch (Exception)
         {
-            _connection.Close();
-            throw;
-        }
-
-        catch (TimeoutException)
-        {
-            _connection.Close();
+            await Task.Run(() => _connection.Close());
             throw;
         }
         finally
@@ -79,8 +72,9 @@ public class PicoDevice : IDisposable
 
     }
 
-    public void ChangeSensor(string code) {
-        _connection.Send(code);
+    public async Task ChangeSensor(string code)
+    {
+        await Task.Run(() => _connection.Send(code));
     }
     public void Dispose()
     {

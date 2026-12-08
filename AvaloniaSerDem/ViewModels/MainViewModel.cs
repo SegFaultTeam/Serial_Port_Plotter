@@ -35,6 +35,8 @@ public partial class MainViewModel : ViewModelBase
     private string _baudRateInput = "115200";
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(ConnectCommand))]
+    [NotifyCanExecuteChangedFor(nameof(DisconnectCommand))]
     private bool _isConnected = false;
 
 
@@ -68,7 +70,7 @@ public partial class MainViewModel : ViewModelBase
         _sensors[typeof(TemperatureSample)] = new SensorViewModel("Temperature", SKColors.DarkOrange, "T");
         _sensors[typeof(UltrasonicSample)] = new SensorViewModel("Ultrasonic", SKColors.Green, "U");
         _sensors[typeof(LightSample)] = new SensorViewModel("Light", SKColors.Orange, "L");
-        _sensors[typeof(LightSample)].IsSelected = true;
+        _sensors[typeof(UltrasonicSample)].IsSelected = true;
 
 
         foreach (var sensor in _sensors.Values)
@@ -100,7 +102,7 @@ public partial class MainViewModel : ViewModelBase
         }
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanConnect))]
     private async Task Connect()
     {
         if (string.IsNullOrWhiteSpace(SelectedPort))
@@ -133,12 +135,13 @@ public partial class MainViewModel : ViewModelBase
             try
             {
                 StatusConnections = "Connecting...";
-                await _device.ConnectAsync(SelectedPort, SelectedBaudRate);
+               var chosen = _sensors.Values.First(s => s.IsSelected == true);
+                await _device.ConnectAsync(SelectedPort, SelectedBaudRate, chosen.Code);
             }
             catch (TimeoutException)
             {
                 ErrorMessage = "Handshake had been rejected";
-                StatusConnections = "";
+                StatusConnections = "Disconnected";
                 return;
             }
             IsConnected = true;
@@ -157,12 +160,18 @@ public partial class MainViewModel : ViewModelBase
             ErrorMessage = ex.Message;
             StatusConnections = "Disconnected";
         }
+        catch (Exception ex)
+        {
+            ErrorMessage = ex.Message;
+            StatusConnections = "Disconnected";
+        }
     }
 
-    [RelayCommand]
-    private void Disconnect()
+    [RelayCommand(CanExecute = nameof(CanDisconnect))]
+    private async Task Disconnect()
     {
-        _device.Disconnect();
+        StatusConnections = "Disconnecting...";
+        await Task.Run(() => _device.Disconnect());
         IsConnected = false;
         StatusConnections = "Disconnected";
     }
@@ -175,7 +184,7 @@ public partial class MainViewModel : ViewModelBase
             ErrorMessage = ex.Message;
             IsConnected = false;
             StatusConnections = "Connection lost";
-            _device.Disconnect();
+            Task.Run(() => _device.Disconnect());
         });
 
     }
@@ -197,14 +206,14 @@ public partial class MainViewModel : ViewModelBase
 
         });
     }
-    private void OnSensorSelected(SensorViewModel sensor)
+    private async void OnSensorSelected(SensorViewModel sensor)
     {
         if (!IsConnected) return;
 
 
         try
         {
-            _device.ChangeSensor(sensor.Code);
+            await _device.ChangeSensor(sensor.Code);
         }
         catch (IOException ex)
         {
@@ -214,5 +223,18 @@ public partial class MainViewModel : ViewModelBase
         {
             ErrorMessage = ex.Message;
         }
+        catch (TimeoutException ex)
+        {
+            ErrorMessage = ex.Message;
+        }
+    }
+
+    private bool CanConnect()
+    {
+        return !IsConnected;
+    }
+    private bool CanDisconnect()
+    {
+        return IsConnected;
     }
 }
