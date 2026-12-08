@@ -68,6 +68,10 @@
               "target": "Package",
               "version": "[8.4.2, )"
             },
+            "LiveChartsCore.SkiaSharpView.Avalonia": {
+              "target": "Package",
+              "version": "[2.2.0, )"
+            },
             "System.IO.Ports": {
               "target": "Package",
               "version": "[11.0.0, )"

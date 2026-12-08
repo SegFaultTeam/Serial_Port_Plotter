@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "VKWIOPDq+js=",
+  "dgSpecHash": "bWOO+1pSCPE=",
   "success": true,
   "projectFilePath": "/home/karl/avalonia/projects/Serial_Port_Plotter/AvaloniaSerDem/AvaloniaSerDem.csproj",
   "expectedPackageFiles": [
@@ -25,6 +25,9 @@
     "/home/karl/avalonia/.state/nuget/packages/harfbuzzsharp.nativeassets.macos/8.3.1.3/harfbuzzsharp.nativeassets.macos.8.3.1.3.nupkg.sha512",
     "/home/karl/avalonia/.state/nuget/packages/harfbuzzsharp.nativeassets.webassembly/8.3.1.3/harfbuzzsharp.nativeassets.webassembly.8.3.1.3.nupkg.sha512",
     "/home/karl/avalonia/.state/nuget/packages/harfbuzzsharp.nativeassets.win32/8.3.1.3/harfbuzzsharp.nativeassets.win32.8.3.1.3.nupkg.sha512",
+    "/home/karl/avalonia/.state/nuget/packages/livechartscore/2.2.0/livechartscore.2.2.0.nupkg.sha512",
+    "/home/karl/avalonia/.state/nuget/packages/livechartscore.skiasharpview/2.2.0/livechartscore.skiasharpview.2.2.0.nupkg.sha512",
+    "/home/karl/avalonia/.state/nuget/packages/livechartscore.skiasharpview.avalonia/2.2.0/livechartscore.skiasharpview.avalonia.2.2.0.nupkg.sha512",
     "/home/karl/avalonia/.state/nuget/packages/microcom.runtime/0.11.6/microcom.runtime.0.11.6.nupkg.sha512",
     "/home/karl/avalonia/.state/nuget/packages/microsoft.extensions.dependencyinjection.abstractions/8.0.0/microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg.sha512",
     "/home/karl/avalonia/.state/nuget/packages/microsoft.extensions.logging.abstractions/8.0.0/microsoft.extensions.logging.abstractions.8.0.0.nupkg.sha512",
@@ -47,6 +50,7 @@
     "/home/karl/avalonia/.state/nuget/packages/runtime.osx-arm64.runtime.native.system.io.ports/11.0.0/runtime.osx-arm64.runtime.native.system.io.ports.11.0.0.nupkg.sha512",
     "/home/karl/avalonia/.state/nuget/packages/runtime.osx-x64.runtime.native.system.io.ports/11.0.0/runtime.osx-x64.runtime.native.system.io.ports.11.0.0.nupkg.sha512",
     "/home/karl/avalonia/.state/nuget/packages/skiasharp/3.119.4/skiasharp.3.119.4.nupkg.sha512",
+    "/home/karl/avalonia/.state/nuget/packages/skiasharp.harfbuzz/2.88.9/skiasharp.harfbuzz.2.88.9.nupkg.sha512",
     "/home/karl/avalonia/.state/nuget/packages/skiasharp.nativeassets.linux/3.119.4/skiasharp.nativeassets.linux.3.119.4.nupkg.sha512",
     "/home/karl/avalonia/.state/nuget/packages/skiasharp.nativeassets.macos/3.119.4/skiasharp.nativeassets.macos.3.119.4.nupkg.sha512",
     "/home/karl/avalonia/.state/nuget/packages/skiasharp.nativeassets.webassembly/3.119.4/skiasharp.nativeassets.webassembly.3.119.4.nupkg.sha512",
