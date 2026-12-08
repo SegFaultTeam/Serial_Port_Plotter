@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AvaloniaSerDem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f0093d4067150279ede768999034153296d20766")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0a134b172dc6e5673e9bb0d53d926c819844f306")]
 [assembly: System.Reflection.AssemblyProductAttribute("AvaloniaSerDem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AvaloniaSerDem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
