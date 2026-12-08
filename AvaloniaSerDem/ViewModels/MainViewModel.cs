@@ -1,5 +1,7 @@
 using System.Collections.ObjectModel;
+using AvaloniaSerDem.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace AvaloniaSerDem.ViewModels;
 
@@ -34,5 +36,25 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private bool _ledOn;
 
+
+
+    public MainViewModel()
+    {
+        RefreshPorts();
+    }
+
+
+    [RelayCommand]
+
+    private void RefreshPorts()
+    {
+        AvailablePorts.Clear();
+        var ports = SerialPortScanner.GetAvailablePorts();
+
+        foreach (var port in ports)
+        {
+            AvailablePorts.Add(port);
+        }
+    }
 
 }
