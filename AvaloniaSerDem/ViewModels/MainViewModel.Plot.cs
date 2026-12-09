@@ -31,22 +31,17 @@ public partial class MainViewModel : ViewModelBase
     private void OnTick(object? sender, EventArgs e)
     {
         int count = 0;
-        item? tempItem = null;
         while (count < MAX_SAMPLES_PER_SEC && _queue.TryDequeue(out var item))
         {
-            _sensors.TryGetValue(item.Sample.GetType(), out var sensor);
+            _sensors.TryGetValue(item.Sample.Code, out var sensor);
             if (sensor != null)
             {
                 sensor.AddSample(item.Time, item.Sample.RawValue);
             }
-
-            tempItem = item;
+             RecentSamples.Add($"{item.Sample.SensorName}: {item.Sample.Value:F1} {item.Sample.Unit}");
             count++;
         }
 
-        if(tempItem != null) {
-             RecentSamples.Add($"{tempItem.Sample.SensorName}: {tempItem.Sample.Value:F1} {itempItemt.Sample.Unit}");
-        }
         while (RecentSamples.Count > 50)
         {
             RecentSamples.RemoveAt(0);

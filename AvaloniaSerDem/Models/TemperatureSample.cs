@@ -19,8 +19,16 @@ public class TemperatureSample : Sample
             return "°C";
         }
     }
+    public override string Code
+    {
+        get
+        {
+            return "T";
+        }
+    }
 
-    public override int Value
+
+    public override double Value
     {
         get
         {

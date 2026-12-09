@@ -66,8 +66,9 @@ public partial class MainViewModel : ViewModelBase
             try
             {
                 StatusConnections = "Connecting...";
-                var chosen = _sensors.Values.First(s => s.IsSelected == true);
-                await _device.ConnectAsync(SelectedPort, SelectedBaudRate, chosen.Code);
+
+                var codes = await _device.ConnectAsync(SelectedPort, SelectedBaudRate);
+                BuildSensors(codes);
             }
             catch (TimeoutException)
             {
@@ -76,6 +77,13 @@ public partial class MainViewModel : ViewModelBase
                 return;
             }
             IsConnected = true;
+            if (SensorsList.Count > 0)
+            {
+                SelectedSensor = SensorsList[0];
+            }
+            else {
+                ErrorMessage = "Device reported no supported sensors";
+            }
             _timer.Start();
             ErrorMessage = "";
             StatusConnections = "Connected";
@@ -121,5 +129,28 @@ public partial class MainViewModel : ViewModelBase
             Task.Run(() => _device.Disconnect());
         });
 
+    }
+
+    private void BuildSensors(IReadOnlyList<string> codes) {
+        foreach (var sensor in _sensors.Values)
+        {
+            sensor.Selected -= OnSensorSelected;
+        }
+        _sensors.Clear();
+        Series.Clear();
+        SensorsList.Clear();
+
+        foreach(var code in codes) {
+            if (!_sensorInfo.TryGetValue(code, out var info) || !_device.IsSupported(code))
+            {
+                ErrorMessage = $"Unknown sensor: {code}";
+                continue;
+            }
+            var sensor = new SensorViewModel(info.Name, info.Color, code);
+            sensor.Selected += OnSensorSelected;
+            _sensors.Add(code, sensor);
+            Series.Add(sensor.Series);
+            SensorsList.Add(sensor.Name);
+        }
     }
 }

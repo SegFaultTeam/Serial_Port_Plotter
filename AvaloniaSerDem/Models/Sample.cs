@@ -10,7 +10,7 @@ public abstract class Sample
 
     public abstract double Value { get; }
     public abstract string Unit { get; }
-
+    public abstract string Code { get; }
     protected Sample(int rawValue)
     {
         this.RawValue = rawValue;

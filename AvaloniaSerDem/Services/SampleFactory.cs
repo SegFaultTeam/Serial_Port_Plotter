@@ -35,4 +35,8 @@ public class SampleFactory
 
         return creator(raw);
     }
+
+    public bool IsSupported(string code) {
+        return _creators.ContainsKey(code);
+    }
 }

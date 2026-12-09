@@ -28,7 +28,7 @@ public partial class MainViewModel : ViewModelBase
     private readonly ConcurrentQueue<(double Time, Sample Sample)> _queue = new();
     private readonly DispatcherTimer _timer;
     private readonly PicoDevice _device = new();
-    private readonly Dictionary<Type, SensorViewModel> _sensors = new();
+    private readonly Dictionary<string, SensorViewModel> _sensors = new();
     private readonly Stopwatch _clock = new();
 
     public ObservableCollection<string> AvailablePorts { get; } = new();
@@ -67,32 +67,24 @@ public partial class MainViewModel : ViewModelBase
 
     public string LedButtonText => LedOn ? "LED off" : "LED on";
     public string SamplingButtonText => IsSampling ? "Stop sampling" : "Start sampling";
-    public IEnumerable<string> SensorsList => _sensors.Values.Select(s => s.Name);
+    public ObservableCollection<string> SensorsList { get; } = new();
 
     [ObservableProperty]
     private string? _selectedSensor;
 
     public IEnumerable<SensorViewModel> Sensors => _sensors.Values;
 
-    public ISeries[] Series { get; }
-
-
+    public ObservableCollection<ISeries> Series{ get; } = new();
+    private readonly Dictionary<string, (string Name, SKColor Color)> _sensorInfo = new()
+    {
+        ["T"] = ("Temperature", SKColors.OrangeRed),
+        ["L"] = ("Light", SKColors.Gold),
+        ["U"] = ("Ultrasonic", SKColors.DeepSkyBlue),
+    };
     // Constructor
 
     public MainViewModel()
     {
-        _sensors[typeof(TemperatureSample)] = new SensorViewModel("Temperature", SKColors.DarkOrange, "T");
-        _sensors[typeof(UltrasonicSample)] = new SensorViewModel("Ultrasonic", SKColors.Green, "U");
-        _sensors[typeof(LightSample)] = new SensorViewModel("Light", SKColors.Orange, "L");
-        _sensors[typeof(LightSample)].IsSelected = true;
-        SelectedSensor = "Light";
-
-        foreach (var sensor in _sensors.Values)
-        {
-            sensor.Selected += OnSensorSelected;
-        }
-
-        Series = _sensors.Values.Select(s => (ISeries)s.Series).ToArray();
 
         _device.ErrorOccurred += OnConnectionError;
         _device.SampleReceived += OnSampleReceived;

@@ -19,8 +19,15 @@ public class UltrasonicSample : Sample
             return "Cm";
         }
     }
+    public override string Code
+    {
+        get
+        {
+            return "U";
+        }
+    }
 
-    public override int Value
+    public override double Value
     {
         get
         {

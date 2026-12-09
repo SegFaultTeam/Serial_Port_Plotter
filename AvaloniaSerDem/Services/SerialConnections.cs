@@ -120,8 +120,6 @@ public class SerialConnection : IDisposable
 
         }
 
-
-
     }
 
     public void Send(string message)

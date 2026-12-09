@@ -11,6 +11,14 @@ public class LightSample : Sample
             return "LDR";
         }
     }
+    public override string Code
+    {
+        get
+        {
+            return "L";
+        }
+    }
+
 
     public override string Unit
     {
@@ -20,7 +28,7 @@ public class LightSample : Sample
         }
     }
 
-    public override int Value
+    public override double Value
     {
         get
         {
