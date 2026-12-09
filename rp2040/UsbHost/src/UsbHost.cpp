@@ -12,7 +12,7 @@ UsbHost::UsbHost(std::array<std::unique_ptr<ISensor>, 3> &&Sensors_List, uint8_t
 
 uint32_t UsbHost::time_for_sampling() {
   if (Sensors_List[active_channel]->ToString() == "DHT22") {
-    return 2'000'000;
+    return 500'000;
   } else {
     return 250;
   }

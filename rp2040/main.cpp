@@ -18,7 +18,7 @@ int main() {
         std::make_unique<DhtSensor>(DHT22, 15),
         std::make_unique<HSsensor>(13, 14, 200),
     };
-    for (auto &v : Sensors_List) 
+    for (auto &v : Sensors_List)
         v->init();
     gpio_init(1);
     gpio_set_dir(1, true);
