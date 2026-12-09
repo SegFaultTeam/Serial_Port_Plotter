@@ -68,8 +68,12 @@ public class SerialConnection : IDisposable
             return;
         }
         cts?.Cancel();
-        task?.Wait(TimeSpan.FromSeconds(1));
+        try
+        {
+            task?.Wait(TimeSpan.FromSeconds(1));
+        } catch(Exception) {
 
+        }
         try
         {
             port?.DiscardOutBuffer();
