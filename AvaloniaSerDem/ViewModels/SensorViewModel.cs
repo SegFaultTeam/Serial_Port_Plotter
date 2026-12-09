@@ -10,7 +10,7 @@ namespace AvaloniaSerDem.ViewModels;
 
 public partial class SensorViewModel : ObservableObject
 {
-    private const int MaxPoints = 8000;
+    private const int MaxPoints = 120;
     public string Name { get; }
     public ObservableCollection<ObservablePoint> Points { get; }
     public LineSeries<ObservablePoint> Series { get; }
