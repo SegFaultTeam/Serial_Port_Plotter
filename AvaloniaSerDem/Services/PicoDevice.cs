@@ -14,6 +14,7 @@ public class PicoDevice : IDisposable
     private readonly SerialConnection _connection;
     private readonly SampleFactory _factory;
     private TaskCompletionSource<string>? _task;
+    private volatile bool _isSampling;
     public event Action<Sample>? SampleReceived;
     public event Action<Exception>? ErrorOccurred;
 
@@ -54,18 +55,20 @@ public class PicoDevice : IDisposable
 
     public void Disconnect()
     {
+        StopSampling();
         _connection.Close();
     }
     public void StartSampling()
     {
-
+        _isSampling = true;
     }
     public void StopSampling()
     {
-
+        _isSampling = false;
     }
 
-    public async Task ToggleLed() {
+    public async Task ToggleLed()
+    {
         await Task.Run(() => _connection.Send(LedCode));
     }
 
@@ -89,6 +92,8 @@ public class PicoDevice : IDisposable
             }
             return;
         }
+
+        if (!_isSampling) return;
         var sample = _factory.Create(line);
         if (sample == null)
         {

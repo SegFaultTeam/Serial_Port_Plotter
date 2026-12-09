@@ -63,17 +63,26 @@ public class SerialConnection : IDisposable
             _cts = null;
 
         }
+
         if (port == null)
         {
             return;
         }
         cts?.Cancel();
-        try
-        {
-            task?.Wait(TimeSpan.FromSeconds(1));
+        try {
+            port.DtrEnable = false;
         } catch(Exception) {
 
         }
+        try
+        {
+            task?.Wait(TimeSpan.FromSeconds(1));
+        }
+        catch (Exception)
+        {
+
+        }
+
         try
         {
             port?.DiscardOutBuffer();
@@ -102,7 +111,9 @@ public class SerialConnection : IDisposable
         try
         {
             cts?.Dispose();
-        } catch(Exception) {
+        }
+        catch (Exception)
+        {
 
         }
 
