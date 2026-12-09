@@ -12,4 +12,20 @@ public class TemperatureSample : Sample
         }
     }
 
+    public override string Unit
+    {
+        get
+        {
+            return "°C";
+        }
+    }
+
+    public override int Value
+    {
+        get
+        {
+            return RawValue;
+        }
+    }
+
 }

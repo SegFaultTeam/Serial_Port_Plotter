@@ -12,4 +12,20 @@ public class UltrasonicSample : Sample
         }
     }
 
+    public override string Unit
+    {
+        get
+        {
+            return "Cm";
+        }
+    }
+
+    public override int Value
+    {
+        get
+        {
+            return RawValue;
+        }
+    }
+
 }

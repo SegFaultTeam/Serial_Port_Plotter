@@ -31,6 +31,7 @@ public partial class MainViewModel : ViewModelBase
     private void OnTick(object? sender, EventArgs e)
     {
         int count = 0;
+        item? tempItem = null;
         while (count < MAX_SAMPLES_PER_SEC && _queue.TryDequeue(out var item))
         {
             _sensors.TryGetValue(item.Sample.GetType(), out var sensor);
@@ -38,8 +39,13 @@ public partial class MainViewModel : ViewModelBase
             {
                 sensor.AddSample(item.Time, item.Sample.RawValue);
             }
-            RecentSamples.Add($"{item.Sample.SensorName}: {item.Sample.RawValue}");
+
+            tempItem = item;
             count++;
+        }
+
+        if(tempItem != null) {
+             RecentSamples.Add($"{tempItem.Sample.SensorName}: {tempItem.Sample.Value:F1} {itempItemt.Sample.Unit}");
         }
         while (RecentSamples.Count > 50)
         {

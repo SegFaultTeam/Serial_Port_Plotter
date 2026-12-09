@@ -69,9 +69,12 @@ public class SerialConnection : IDisposable
             return;
         }
         cts?.Cancel();
-        try {
+        try
+        {
             port.DtrEnable = false;
-        } catch(Exception) {
+        }
+        catch (Exception)
+        {
 
         }
         try

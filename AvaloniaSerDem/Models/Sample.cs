@@ -8,6 +8,9 @@ public abstract class Sample
 
     public abstract string SensorName { get; }
 
+    public abstract double Value { get; }
+    public abstract string Unit { get; }
+
     protected Sample(int rawValue)
     {
         this.RawValue = rawValue;

@@ -22,13 +22,16 @@ public partial class MainViewModel : ViewModelBase
 
 
     private const int TIMER_INTERVAL_MS = 50;
-    private const int MAX_SAMPLES_PER_SEC = 200;
+    private const int MAX_SAMPLES_PER_SEC = 1000;
+
+
+    private readonly ConcurrentQueue<(double Time, Sample Sample)> _queue = new();
+    private readonly DispatcherTimer _timer;
     private readonly PicoDevice _device = new();
     private readonly Dictionary<Type, SensorViewModel> _sensors = new();
     private readonly Stopwatch _clock = new();
+
     public ObservableCollection<string> AvailablePorts { get; } = new();
-    private readonly ConcurrentQueue<(double Time, Sample Sample)> _queue = new();
-    private readonly DispatcherTimer _timer;
     [ObservableProperty]
     private string _selectedPort = "";
 
@@ -70,7 +73,6 @@ public partial class MainViewModel : ViewModelBase
     private string? _selectedSensor;
 
     public IEnumerable<SensorViewModel> Sensors => _sensors.Values;
-    // Plotter
 
     public ISeries[] Series { get; }
 

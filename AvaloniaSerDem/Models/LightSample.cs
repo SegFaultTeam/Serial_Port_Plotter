@@ -12,4 +12,20 @@ public class LightSample : Sample
         }
     }
 
+    public override string Unit
+    {
+        get
+        {
+            return "%";
+        }
+    }
+
+    public override int Value
+    {
+        get
+        {
+            return RawValue / 4095.0 * 100;
+        }
+    }
+
 }
