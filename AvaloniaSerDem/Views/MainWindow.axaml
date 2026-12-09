@@ -58,11 +58,11 @@
                                         IsChecked="{Binding $parent[ListBoxItem].IsSelected}"
                                         IsHitTestVisible="False" />
                         </DataTemplate>
-                    </ListBox.ItemTemplate>                    
+                    </ListBox.ItemTemplate>
                 </ListBox>
             </StackPanel>
         </StackPanel>
-    
+
 
         <!-- Raw sample log -->
         <Border DockPanel.Dock="Right" BorderThickness="0, 1, 1, 1" BorderBrush="#C9B3E6" Margin="0, 0, 6, 11">
@@ -71,7 +71,7 @@
                 FontWeight="Bold" Margin="0,0,15,0" />
                 <ListBox ItemsSource="{Binding RecentSamples}" />
             </StackPanel>
-        </Border>    
+        </Border>
         <!-- Chart -->
         <Border DockPanel.Dock="Left" Margin="10, 0, 0, 10"
                 BorderBrush="#C9B3E6" BorderThickness="1" CornerRadius="4">

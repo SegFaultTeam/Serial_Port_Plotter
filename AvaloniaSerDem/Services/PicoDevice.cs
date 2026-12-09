@@ -10,6 +10,7 @@ public class PicoDevice : IDisposable
     private const string ToSendMagic = "'";
     private const int HandshakeTimeoutSecs = 2;
     private const string ExpectedHandshakeMagic = "r";
+    private const string LedCode = "l";
     private readonly SerialConnection _connection;
     private readonly SampleFactory _factory;
     private TaskCompletionSource<string>? _task;
@@ -63,13 +64,9 @@ public class PicoDevice : IDisposable
     {
 
     }
-    public void LedOn()
-    {
 
-    }
-    public void LedOff()
-    {
-
+    public async Task ToggleLed() {
+        await Task.Run(() => _connection.Send(LedCode));
     }
 
     public async Task ChangeSensor(string code)

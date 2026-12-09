@@ -24,6 +24,7 @@ public class SampleFactory
 
     public Sample? Create(string line)
     {
+        Console.WriteLine(line);
         if (string.IsNullOrWhiteSpace(line)) return null;
 
         var parts = line.Trim().Split(";");

@@ -48,16 +48,24 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private string _errorMessage = "";
 
-
     public ObservableCollection<string> RecentSamples { get; } = new();
 
 
     [ObservableProperty]
-    private string _currentMode = "";
+    [NotifyPropertyChangedFor(nameof(LedButtonText))]
+    private bool _ledOn;
 
 
     [ObservableProperty]
-    private bool _ledOn;
+    [NotifyPropertyChangedFor(nameof(SamplingButtonText))]
+    private bool _isSampling;
+
+    public string LedButtonText => LedOn ? "LED off" : "LED on";
+    public string SamplingButtonText => IsSampling ? "Stop sampling" : "Start sampling";
+    public IEnumerable<string> SensorsList => _sensors.Values.Select(s => s.Name);
+
+    [ObservableProperty]
+    private string? _selectedSensor;
 
     public IEnumerable<SensorViewModel> Sensors => _sensors.Values;
     // Plotter
@@ -184,6 +192,18 @@ public partial class MainViewModel : ViewModelBase
         StatusConnections = "Disconnected";
     }
 
+    [RelayCommand]
+
+    private async Task ToggleLed()
+    {
+
+    }
+
+    [RelayCommand]
+
+    private async Task ToggleSampling() {
+
+    }
 
     private void OnConnectionError(Exception ex)
     {
@@ -226,7 +246,8 @@ public partial class MainViewModel : ViewModelBase
         }
     }
 
-    private void OnTick(object? sender, EventArgs e) {
+    private void OnTick(object? sender, EventArgs e)
+    {
         int count = 0;
         while (count < MAX_SAMPLES_PER_SEC && _queue.TryDequeue(out var item))
         {
@@ -238,11 +259,19 @@ public partial class MainViewModel : ViewModelBase
             RecentSamples.Add($"{item.Sample.SensorName}: {item.Sample.RawValue}");
             count++;
         }
-        while(RecentSamples.Count > 50) {
+        while (RecentSamples.Count > 50)
+        {
             RecentSamples.RemoveAt(0);
         }
     }
 
+
+    partial void OnSelectedSensorChanged(string? value) {
+        foreach (var sensor in _sensors.Values)
+        {
+            sensor.IsSelected = sensor.Name == value;
+        }
+    }
 
     private bool CanConnect()
     {
