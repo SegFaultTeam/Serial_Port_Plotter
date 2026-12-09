@@ -14,6 +14,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LiveChartsCore;
 using SkiaSharp;
+using Avalonia.Controls.Notifications;
 
 namespace AvaloniaSerDem.ViewModels;
 
@@ -36,6 +37,7 @@ public partial class MainViewModel : ViewModelBase
     private string _selectedPort = "";
 
 
+
     [ObservableProperty]
     private string _baudRateInput = "";
 
@@ -51,8 +53,9 @@ public partial class MainViewModel : ViewModelBase
     private string _statusConnections = "Disconnected";
 
     [ObservableProperty]
-    private string _errorMessage = "";
-
+    private string? _errorMessage = "";
+    public INotificationManager? Notifications { get; set; }
+ 
     public ObservableCollection<string> RecentSamples { get; } = new();
 
 

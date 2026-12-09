@@ -14,6 +14,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LiveChartsCore;
 using SkiaSharp;
+using Avalonia.Controls.Notifications;
 
 namespace AvaloniaSerDem.ViewModels;
 
@@ -163,4 +164,13 @@ public partial class MainViewModel : ViewModelBase
             SensorsList.Add(sensor.Name);
         }
     }
+
+    partial void OnErrorMessageChanged(string? value)
+    {
+        if (!string.IsNullOrEmpty(value))
+            Notifications?.Show(new Notification("Error: ", value, NotificationType.Error));
+        ErrorMessage = null;
+    }
+
+
 }

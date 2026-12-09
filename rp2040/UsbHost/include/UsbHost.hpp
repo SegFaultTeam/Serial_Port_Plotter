@@ -5,7 +5,7 @@
 #include <pico/types.h>
 #include "UsbHostConf.hpp"
 class UsbHost{
-    static constexpr uint32_t time_for_sampling = 50000;
+    static constexpr uint32_t time_for_sampling = 50'000;
     std::array<std::unique_ptr<ISensor>, 3> Sensors_List;
     UsbConnectionStates connected_status = UsbConnectionStates::NOT_CONNECTED;
     uint8_t active_channel{0};

@@ -27,7 +27,7 @@
             <ComboBox Width="220"
                     ItemsSource="{Binding AvailablePorts}"
                     SelectedItem="{Binding SelectedPort}"
-                    Margin="0, 15, 0, 0"
+                    Margin="0, 12, 0, 0"
                     Background="Black" BorderBrush="#C9B3E6" />
             <Button Content="Refresh" Foreground="#3C1F5C" Background="#EDE4F7" Command="{Binding RefreshPortsCommand}" Margin="0, 5, 0, 0" />
 
@@ -36,27 +36,38 @@
             
             <Button Content="Connect" Foreground="White" Background="#6B4FA0" Command="{Binding ConnectCommand}" Margin="10,5,0,0" />
             <Button Content="Disconnect" Foreground="#3C1F5C" Background="#EDE4F7" Command="{Binding DisconnectCommand}" Margin="6,5,0,0" />
-            <TextBlock Text="{Binding StatusConnections}" FontWeight="Bold" Foreground="#5B2A8F" Margin="5, 20, 5, 0" />
+            <TextBlock Text="{Binding StatusConnections}" FontWeight="Bold" Foreground="#5B2A8F" Margin="15, 15, 75, 0" />
            
-            <ListBox ItemsSource="{Binding SensorsList}" SelectedItem="{Binding SelectedSensor}" Classes="radio" >
+
+            <ListBox ItemsSource="{Binding SensorsList}" SelectedItem="{Binding SelectedSensor}" Background="Transparent">
+                <ListBox.Styles>
+                    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#3C1F5C" />
+                    </Style>
+                </ListBox.Styles>
+                <ListBox.Resources>
+                    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFill" Color="#EDE4F7" />
+                    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedStroke" Color="#EDE4F7" />
+                </ListBox.Resources>
                 <ListBox.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal" Spacing="12" />
+                        <StackPanel Orientation="Horizontal" Spacing="4" />
                     </ItemsPanelTemplate>
                 </ListBox.ItemsPanel>
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="x:String">
-                        <RadioButton Content="{Binding}"
-                        IsChecked="{Binding $parent[ListBoxItem].IsSelected}"
-                        IsHitTestVisible="False" />
+                        <LayoutTransformControl LayoutTransform="scale(0.8)">
+                            <RadioButton Content="{Binding}" FontSize="13" MinHeight="26"
+                                        IsChecked="{Binding $parent[ListBoxItem].IsSelected}"
+                                        IsHitTestVisible="False" />
+                        </LayoutTransformControl>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
 
 
-            <Button Content="{Binding LedButtonText}" Margin="18,5,0,0" Foreground="#3C1F5C" Command="{Binding ToggleLedCommand}" Background="#EDE4F7" />
+            <Button Content="{Binding LedButtonText}" Margin="105,5,0,0" Foreground="#3C1F5C" Command="{Binding ToggleLedCommand}" Background="#EDE4F7" />
             <Button Content="{Binding SamplingButtonText}" Command="{Binding ToggleSamplingCommand}" Margin="18,5,0,0" Foreground="White" Background="#6B4FA0" />
-            <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" Margin="0,5,0,0" />
         </StackPanel>
 
         
