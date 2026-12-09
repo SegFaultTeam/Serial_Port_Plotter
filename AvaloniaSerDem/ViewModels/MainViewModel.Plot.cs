@@ -38,13 +38,13 @@ public partial class MainViewModel : ViewModelBase
             {
                 sensor.AddSample(item.Time, item.Sample.RawValue);
             }
-             RecentSamples.Add($"{item.Sample.SensorName}: {item.Sample.Value:F1} {item.Sample.Unit}");
+             RecentSamples.Insert(0, $"{item.Sample.SensorName}: {item.Sample.Value:F1} {item.Sample.Unit}");
             count++;
         }
 
         while (RecentSamples.Count > RECENT_SAMPLES_MAX)
         {
-            RecentSamples.RemoveAt(0);
+            RecentSamples.RemoveAt(RecentSamples.Count - 1);
         }
     }
 }
