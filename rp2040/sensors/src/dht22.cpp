@@ -7,7 +7,7 @@ bool DhtSensor::init(){
     dht_start_measurement(&_dht);
     return true;
 }
-char ToChar(){
+char DhtSensor::ToChar(){
     return 'T';
 }
 

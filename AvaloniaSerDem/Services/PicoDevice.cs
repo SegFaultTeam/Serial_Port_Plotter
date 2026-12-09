@@ -14,6 +14,7 @@ public class PicoDevice : IDisposable
     private const string LedCode = "l";
     private const string CodeListSensors = "S";
     private const string CodeListSensorsAnswer = "S;";
+
     private readonly SerialConnection _connection;
     private readonly SampleFactory _factory;
     private TaskCompletionSource<string>? _task;
@@ -50,7 +51,7 @@ public class PicoDevice : IDisposable
 
 
             var sensorsListResult = await _sensorsTask.Task.WaitAsync(TimeSpan.FromSeconds(HandshakeTimeoutSecs));
-           return sensorsListResult.Substring(CodeListSensorsAnswer.Length).Split(',').Select(s => s.Trim()).Where(s => !string.IsNullOrEmpty(s)).ToList();
+           return sensorsListResult.Substring(CodeListSensorsAnswer.Length).Split(';').Select(s => s.Trim()).Where(s => !string.IsNullOrEmpty(s)).ToList();
         }
         catch (Exception)
         {
@@ -110,7 +111,7 @@ public class PicoDevice : IDisposable
             return;
         }
         if(SensorsTaskLocal != null) {
-            if (line.Trim().StartsWith("S;"))
+            if (line.Trim().StartsWith(CodeListSensorsAnswer))
             {
                 SensorsTaskLocal.TrySetResult(line.Trim());
             }

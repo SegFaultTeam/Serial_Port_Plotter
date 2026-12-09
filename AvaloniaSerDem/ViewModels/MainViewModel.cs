@@ -37,7 +37,7 @@ public partial class MainViewModel : ViewModelBase
 
 
     [ObservableProperty]
-    private string _baudRateInput = "115200";
+    private string _baudRateInput = "";
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(ConnectCommand))]

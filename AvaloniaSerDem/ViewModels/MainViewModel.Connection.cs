@@ -41,9 +41,22 @@ public partial class MainViewModel : ViewModelBase
             return;
         }
 
-        if (!int.TryParse(BaudRateInput, out int SelectedBaudRate))
+        int SelectedBaudRate = 0;
+
+        try
         {
+            SelectedBaudRate = int.Parse(BaudRateInput);
+        }
+        catch (ArgumentNullException)
+        {
+            ErrorMessage = "Enter the Baud rate";
+             return;
+        }
+        catch(FormatException) {
             ErrorMessage = "Baud rate must be a number";
+              return;
+        } catch(OverflowException) {
+            ErrorMessage = "Too big Baud rate was provided";
             return;
         }
 
@@ -55,10 +68,7 @@ public partial class MainViewModel : ViewModelBase
 
         try
         {
-            foreach (var sensor in _sensors)
-            {
-                sensor.Value.Points.Clear();
-            }
+            ErrorMessage = "";
 
             _queue.Clear();
 
@@ -79,13 +89,13 @@ public partial class MainViewModel : ViewModelBase
             IsConnected = true;
             if (SensorsList.Count > 0)
             {
+                SelectedSensor = null;
                 SelectedSensor = SensorsList[0];
             }
             else {
                 ErrorMessage = "Device reported no supported sensors";
             }
             _timer.Start();
-            ErrorMessage = "";
             StatusConnections = "Connected";
 
 

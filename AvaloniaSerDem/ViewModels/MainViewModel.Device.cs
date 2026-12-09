@@ -26,6 +26,7 @@ public partial class MainViewModel : ViewModelBase
         try
         {
             await Task.Run(() => _device.ToggleLed());
+            LedOn = !LedOn;
         }
         catch (Exception err)
         {
