@@ -9,7 +9,7 @@ namespace AvaloniaSerDem.Services;
 public class PicoDevice : IDisposable
 {
     private const string ToSendMagic = "'";
-    private const int HandshakeTimeoutSecs = 2;
+    private const int HandshakeTimeoutSecs = 4;
     private const string ExpectedHandshakeMagic = "r";
     private const string LedCode = "l";
     private const string CodeListSensors = "S";
