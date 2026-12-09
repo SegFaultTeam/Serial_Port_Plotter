@@ -28,13 +28,9 @@ public class SerialConnection : IDisposable
 
     public void Open(string portName, int baudRate)
     {
+        Close();
         lock (_sync)
         {
-            if (IsOpen)
-            {
-                Close();
-            }
-
             _port = new SerialPort(portName, baudRate);
             _port.NewLine = "\n";
             _port.ReadTimeout = 500;

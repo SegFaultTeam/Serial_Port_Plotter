@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -20,13 +21,14 @@ public partial class MainViewModel : ViewModelBase
 {
 
 
-
+    private const int TIMER_INTERVAL_MS = 50;
+    private const int MAX_SAMPLES_PER_SEC = 200;
     private readonly PicoDevice _device = new();
     private readonly Dictionary<Type, SensorViewModel> _sensors = new();
     private readonly Stopwatch _clock = new();
     public ObservableCollection<string> AvailablePorts { get; } = new();
-
-
+    private readonly ConcurrentQueue<(double Time, Sample Sample)> _queue = new ();
+    private readonly DispatcherTimer _timer;
     [ObservableProperty]
     private string _selectedPort = "";
 
@@ -83,6 +85,9 @@ public partial class MainViewModel : ViewModelBase
         _device.ErrorOccurred += OnConnectionError;
         _device.SampleReceived += OnSampleReceived;
         RefreshPorts();
+        _timer = new();
+        _timer.Interval = TimeSpan.FromMilliseconds(TIMER_INTERVAL_MS);
+        _timer.Tick += OnTick;
 
     }
 
@@ -130,6 +135,7 @@ public partial class MainViewModel : ViewModelBase
                 sensor.Value.Points.Clear();
             }
 
+            _queue.Clear();
 
             _clock.Restart();
             try
@@ -145,6 +151,7 @@ public partial class MainViewModel : ViewModelBase
                 return;
             }
             IsConnected = true;
+            _timer.Start();
             ErrorMessage = "";
             StatusConnections = "Connected";
 
@@ -173,6 +180,7 @@ public partial class MainViewModel : ViewModelBase
         StatusConnections = "Disconnecting...";
         await Task.Run(() => _device.Disconnect());
         IsConnected = false;
+        _timer.Stop();
         StatusConnections = "Disconnected";
     }
 
@@ -183,6 +191,7 @@ public partial class MainViewModel : ViewModelBase
         {
             ErrorMessage = ex.Message;
             IsConnected = false;
+            _timer.Stop();
             StatusConnections = "Connection lost";
             Task.Run(() => _device.Disconnect());
         });
@@ -192,19 +201,7 @@ public partial class MainViewModel : ViewModelBase
     {
         double time = _clock.Elapsed.TotalSeconds;
 
-        Dispatcher.UIThread.Post(() =>
-        {
-            if (_sensors.TryGetValue(sample.GetType(), out var sensor))
-            {
-                sensor.AddSample(time, sample.RawValue);
-            }
-            RecentSamples.Add($"{sample.SensorName}: {sample.RawValue}");
-            if (RecentSamples.Count > 50)
-            {
-                RecentSamples.RemoveAt(0);
-            }
-
-        });
+        _queue.Enqueue((time, sample));
     }
     private async void OnSensorSelected(SensorViewModel sensor)
     {
@@ -228,6 +225,24 @@ public partial class MainViewModel : ViewModelBase
             ErrorMessage = ex.Message;
         }
     }
+
+    private void OnTick(object? sender, EventArgs e) {
+        int count = 0;
+        while (count < MAX_SAMPLES_PER_SEC && _queue.TryDequeue(out var item))
+        {
+            _sensors.TryGetValue(item.Sample.GetType(), out var sensor);
+            if (sensor != null)
+            {
+                sensor.AddSample(item.Time, item.Sample.RawValue);
+            }
+            RecentSamples.Add($"{item.Sample.SensorName}: {item.Sample.RawValue}");
+            count++;
+        }
+        while(RecentSamples.Count > 50) {
+            RecentSamples.RemoveAt(0);
+        }
+    }
+
 
     private bool CanConnect()
     {
