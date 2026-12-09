@@ -28,8 +28,10 @@ std::string_view Ldr::ToString(){
 
 std::optional<uint32_t> Ldr::give_Sample(){
     if (!dma_channel_is_busy(dma_chan)){
+        adc_run(false);
         adc_fifo_drain();
         dma_channel_set_write_addr(dma_chan, dma_arr.data(), true); 
+        adc_run(true);
     }
     auto sorted_history = dma_arr; 
     std::nth_element(sorted_history.begin(), sorted_history.begin() + (dma_arr_size / 2), sorted_history.end());
