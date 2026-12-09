@@ -10,7 +10,7 @@ class UsbHost{
     uint8_t active_channel{0};
     bool choose_ch(char ch);
     uint32_t time_for_sampling();
-    absolute_time_t saved_time_stamp;
+    absolute_time_t saved_time_stamp{};
     uint8_t led_pin;
 public:
     UsbHost(std::array<std::unique_ptr<ISensor>, 3> &&Sensors_List, uint8_t led_pin);

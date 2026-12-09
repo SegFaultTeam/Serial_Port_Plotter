@@ -12,7 +12,7 @@ private:
     std::array<uint16_t, dma_arr_size>dma_arr;
 public:
     Ldr(uint8_t input, uint8_t pin);
-    bool init();
-    std::optional<uint32_t> give_Sample();
-    std::string_view ToString();
+    bool init() override;
+    std::optional<uint32_t> give_Sample() override;
+    std::string_view ToString() override;
 };

@@ -17,7 +17,7 @@ bool Ldr::init(){
     channel_config_set_read_increment(&c, false);
     channel_config_set_write_increment(&c, true);
     channel_config_set_dreq(&c, DREQ_ADC);
-    dma_channel_configure(dma_chan, &c, dma_arr.data(), &adc_hw->fifo, 0xFF'FF'FF'FF, true);
+    dma_channel_configure(dma_chan, &c, dma_arr.data(), &adc_hw->fifo, dma_arr_size, true);
     adc_run(true);
     return true;
 }
