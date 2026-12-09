@@ -110,8 +110,8 @@ bool HSsensor::init() {
     return true;
 }
 
-std::string_view HSsensor::ToString(){
-    return "HC-SR04";
+char HSsensor::ToChar(){
+    return 'U';
 }
 
 std::optional<uint32_t> HSsensor::give_Sample(){

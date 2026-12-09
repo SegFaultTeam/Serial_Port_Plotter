@@ -7,8 +7,8 @@ bool DhtSensor::init(){
     dht_start_measurement(&_dht);
     return true;
 }
-std::string_view DhtSensor::ToString(){
-    return "DHT22";
+char ToChar(){
+    return 'T';
 }
 
 std::optional<uint32_t> DhtSensor::give_Sample(){

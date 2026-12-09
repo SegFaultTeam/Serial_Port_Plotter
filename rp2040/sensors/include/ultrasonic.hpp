@@ -52,7 +52,7 @@ class HSsensor : public ISensor
 public:
     HSsensor(uint8_t ECHO, uint8_t TRIG, uint16_t horizon) ;
     bool init() override;
-    std::string_view ToString() override;
+    char ToChar() override;
     std::optional<uint32_t> give_Sample() override;
     [[nodiscard]]int16_t get_cm() const;  
 };

@@ -14,5 +14,5 @@ public:
     Ldr(uint8_t input, uint8_t pin);
     bool init() override;
     std::optional<uint32_t> give_Sample() override;
-    std::string_view ToString() override;
+    char ToChar() override;
 };

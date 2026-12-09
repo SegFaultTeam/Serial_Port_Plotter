@@ -10,25 +10,18 @@
 UsbHost::UsbHost(std::array<std::unique_ptr<ISensor>, 3> &&Sensors_List, uint8_t led_pin)
     : Sensors_List(std::move(Sensors_List)), led_pin(led_pin) {}
 
-uint32_t UsbHost::time_for_sampling() {
-  if (Sensors_List[active_channel]->ToString() == "DHT22") {
-    return 250'000;
-  } else {
-    return 250'000;
-  }
-}
-
 void UsbHost::ListSensors(){
-    stdio_printf("%lu\n", Sensors_List.size());
+    stdio_printf("%c;", SENSORS_ID);
     for (auto &v : Sensors_List) {
-        stdio_printf("%lu\n", v->ToString());
+        stdio_printf("%c;", v->ToChar());
     }
+    stdio_putchar('\n');
 }
 
 bool UsbHost::choose_ch(char ch) {
   if (ch == TEMPERATURE_ID) {
     for (uint8_t i{}; i < Sensors_List.size(); i++) {
-      if (Sensors_List[i]->ToString() == "DHT22") {
+      if (Sensors_List[i]->ToChar() == 'T') {
         active_channel = i;
         ch_selected = true;
         return true;
@@ -36,7 +29,7 @@ bool UsbHost::choose_ch(char ch) {
     }
   } else if (ch == LIGHT_ID) {
     for (uint8_t i{}; i < Sensors_List.size(); i++) {
-      if (Sensors_List[i]->ToString() == "ldr") {
+      if (Sensors_List[i]->ToChar() == 'L') {
         active_channel = i;
         ch_selected = true;
         return true;
@@ -44,7 +37,7 @@ bool UsbHost::choose_ch(char ch) {
     }
   } else if (ch == ULTRASONIC_ID) {
     for (uint8_t i{}; i < Sensors_List.size(); i++) {
-      if (Sensors_List[i]->ToString() == "HC-SR04") {
+      if (Sensors_List[i]->ToChar() == 'U') {
         active_channel = i;
         ch_selected = true;
         return true;
@@ -97,8 +90,7 @@ void UsbHost::run() {
         break;
       if (ch == PICO_ERROR_TIMEOUT) {
           if (!ch_selected) break;
-        if (absolute_time_diff_us(saved_time_stamp, get_absolute_time()) <
-            time_for_sampling()) {
+        if (absolute_time_diff_us(saved_time_stamp, get_absolute_time()) < time_for_sampling) {
           break;
         }
         saved_time_stamp = get_absolute_time();
@@ -106,15 +98,7 @@ void UsbHost::run() {
         if (!val)
           stdio_printf("%c\n", ERR_ID);
         else {
-          uint8_t toSent = 0;
-          if (Sensors_List[active_channel]->ToString() == "DHT22") {
-            toSent = TEMPERATURE_ID;
-          } else if (Sensors_List[active_channel]->ToString() == "ldr") {
-            toSent = LIGHT_ID;
-          } else if (Sensors_List[active_channel]->ToString() == "HC-SR04") {
-            toSent = ULTRASONIC_ID;
-          }
-          stdio_printf("%c;%lu\n", toSent, val.value());
+          stdio_printf("%c;%lu\n", Sensors_List[active_channel]->ToChar(), val.value());
         }
       } else {
           if (ch == LED_ID) {

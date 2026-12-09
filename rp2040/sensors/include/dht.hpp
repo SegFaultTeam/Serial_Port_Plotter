@@ -8,6 +8,6 @@ class DhtSensor : public ISensor{
 public:
     DhtSensor(dht_model_t model, uint8_t data_pin);
     bool init() override;
-    std::string_view ToString() override;
+    char ToChar() override;
     std::optional<uint32_t> give_Sample() override;
 };

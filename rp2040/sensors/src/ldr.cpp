@@ -22,8 +22,8 @@ bool Ldr::init(){
     return true;
 }
 
-std::string_view Ldr::ToString(){
-    return "ldr";
+char Ldr::ToChar(){
+    return 'L';
 }
 
 std::optional<uint32_t> Ldr::give_Sample(){
