@@ -1,7 +1,10 @@
 #include <array>
+#include <hardware/adc.h>
 #include <hardware/gpio.h>
+#include <iostream>
 #include <memory>
 #include <pico/stdio_usb.h>
+#include <pico/time.h>
 #include <utility>
 #include "dht.h"
 #include "pico/stdlib.h"
@@ -12,6 +15,7 @@
 #include "UsbHost.hpp"
 int main() {
     stdio_init_all();
+
     while (!stdio_usb_connected()) tight_loop_contents();
     std::array<std::unique_ptr<ISensor>, 3> Sensors_List = {
         std::make_unique<Ldr>(0, 26),

@@ -2,6 +2,7 @@
 #include "pico/stdlib.h"
 #include <cstdint>
 #include <hardware/gpio.h>
+#include <iostream>
 #include <pico/error.h>
 #include <pico/stdio.h>
 #include <pico/stdio_usb.h>
