@@ -9,6 +9,7 @@ class UsbHost{
     UsbConnectionStates connected_status = UsbConnectionStates::NOT_CONNECTED;
     uint8_t active_channel{0};
     bool choose_ch(char ch);
+    bool ch_selected{};
     uint32_t time_for_sampling();
     absolute_time_t saved_time_stamp{};
     uint8_t led_pin;

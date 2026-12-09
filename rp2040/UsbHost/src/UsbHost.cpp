@@ -23,6 +23,7 @@ bool UsbHost::choose_ch(char ch) {
     for (uint8_t i{}; i < Sensors_List.size(); i++) {
       if (Sensors_List[i]->ToString() == "DHT22") {
         active_channel = i;
+        ch_selected = true;
         return true;
       }
     }
@@ -30,6 +31,7 @@ bool UsbHost::choose_ch(char ch) {
     for (uint8_t i{}; i < Sensors_List.size(); i++) {
       if (Sensors_List[i]->ToString() == "ldr") {
         active_channel = i;
+        ch_selected = true;
         return true;
       }
     }
@@ -37,6 +39,7 @@ bool UsbHost::choose_ch(char ch) {
     for (uint8_t i{}; i < Sensors_List.size(); i++) {
       if (Sensors_List[i]->ToString() == "HC-SR04") {
         active_channel = i;
+        ch_selected = true;
         return true;
       }
     }
@@ -51,6 +54,7 @@ void UsbHost::run() {
       while (!stdio_usb_connected()) {
         tight_loop_contents();
       }
+      ch_selected = false;
       connected_status = UsbConnectionStates::WAITING;
       break;
     case UsbConnectionStates::WAITING:
@@ -58,7 +62,7 @@ void UsbHost::run() {
         int ch = stdio_getchar_timeout_us(0);
         if (ch == PICO_ERROR_TIMEOUT)
           continue;
-        if (ch == 0x27) {
+        if (ch == START_HANDSHAKE) {
           connected_status = UsbConnectionStates::HANDSHAKE;
           break;
         }
@@ -85,6 +89,7 @@ void UsbHost::run() {
       if (ch == '\r' || ch == '\n')
         break;
       if (ch == PICO_ERROR_TIMEOUT) {
+          if (!ch_selected) break;
         if (absolute_time_diff_us(saved_time_stamp, get_absolute_time()) <
             time_for_sampling()) {
           break;
