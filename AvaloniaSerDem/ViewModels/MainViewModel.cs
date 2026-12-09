@@ -48,12 +48,46 @@ public partial class MainViewModel : ViewModelBase
     public ObservableCollection<string> RecentSamples { get; } = new();
 
 
+    public ObservableCollection<string> SensorsList { get; } = new();
+    
+    [ObservableProperty]
+    private string? _selectedSensor;
+
+
+
     [ObservableProperty]
     private string _currentMode = "";
 
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(LedButtonText))]
     private bool _ledOn;
+
+    public string LedButtonText => LedOn ? "Turn LED off" : "Turn LED on";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SamplingButtonText))]
+    private bool _SamplingOn;
+
+    public string SamplingButtonText => SamplingOn ? "Stop sampling" : "Start sampling";
+
+    [RelayCommand]
+    private void ToggleLed()
+    {
+        LedOn = !LedOn;
+    }
+
+   partial void OnSelectedSensorChanged(string? value)
+    {
+    }
+
+    [RelayCommand]
+    private void ToggleSampling()
+    {
+        SamplingOn = !SamplingOn;
+    }
+
+
 
     // Plotter
 
@@ -165,6 +199,17 @@ public partial class MainViewModel : ViewModelBase
         StatusConnections = "Disconnected";
     }
 
+
+    private void OnSensorSelected(SensorViewModel selected)
+    {
+        foreach (var sensor in _sensors.Values)
+        {
+            if (sensor != selected)
+            {
+                sensor.IsSelected = false;
+            }
+        }
+    }
 
     private void OnConnectionError(Exception ex)
     {

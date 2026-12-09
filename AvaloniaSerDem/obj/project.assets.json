@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net10.0": {
       "Avalonia/12.1.6": {
@@ -265,6 +265,24 @@
         },
         "runtime": {
           "lib/net10.0/Avalonia.Themes.Fluent.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Avalonia.Wayland/12.1.6": {
+        "type": "package",
+        "dependencies": {
+          "Avalonia": "12.1.6",
+          "Avalonia.FreeDesktop": "12.1.6",
+          "NWayland": "0.11.0"
+        },
+        "compile": {
+          "lib/net10.0/Avalonia.Wayland.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Avalonia.Wayland.dll": {
             "related": ".xml"
           }
         }
@@ -584,6 +602,19 @@
         },
         "runtime": {
           "lib/net6.0/Microsoft.IO.RecyclableMemoryStream.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "NWayland/0.11.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/NWayland.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/NWayland.dll": {
             "related": ".xml"
           }
         }
@@ -2235,6 +2266,23 @@
         "lib/net8.0/Avalonia.Themes.Fluent.xml"
       ]
     },
+    "Avalonia.Wayland/12.1.6": {
+      "sha512": "0rje2E0lNqomlKMAn5QPxjKzdl2rDsuRIJxArxonhmCcqSntIJ8A0HY71DqTwBLqiGksdCeXUGlo6bG0dzTUZA==",
+      "type": "package",
+      "path": "avalonia.wayland/12.1.6",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "_manifest/cyclonedx/bom.cdx.json",
+        "avalonia.wayland.12.1.6.nupkg.sha512",
+        "avalonia.wayland.nuspec",
+        "lib/net10.0/Avalonia.Wayland.dll",
+        "lib/net10.0/Avalonia.Wayland.xml",
+        "lib/net8.0/Avalonia.Wayland.dll",
+        "lib/net8.0/Avalonia.Wayland.xml"
+      ]
+    },
     "Avalonia.Win32/12.1.6": {
       "sha512": "AZjU48WnzqNoi79bf8wHA7mxfgEi3MEv1vyn7N7HQpaegCnwh7TJ5jwrEbcwNqjP2JviXl/1H7CQ6tPbrgNw3A==",
       "type": "package",
@@ -2692,6 +2740,20 @@
         "lib/netstandard2.1/Microsoft.IO.RecyclableMemoryStream.xml",
         "microsoft.io.recyclablememorystream.3.0.1.nupkg.sha512",
         "microsoft.io.recyclablememorystream.nuspec"
+      ]
+    },
+    "NWayland/0.11.0": {
+      "sha512": "sTqw0WWcFd/UsF9JoWDn76+2CrCMrNZgR9jgTCqx2WTaSc/UmQ0pgo9Cbn/CRoEyXv+lIHhMygzFexv5p9ve8g==",
+      "type": "package",
+      "path": "nwayland/0.11.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "lib/net8.0/NWayland.dll",
+        "lib/net8.0/NWayland.xml",
+        "nwayland.0.11.0.nupkg.sha512",
+        "nwayland.nuspec"
       ]
     },
     "runtime.android-arm.runtime.native.System.IO.Ports/11.0.0": {
@@ -3525,6 +3587,7 @@
       "Avalonia.Desktop >= 12.1.6",
       "Avalonia.Fonts.Inter >= 12.1.6",
       "Avalonia.Themes.Fluent >= 12.1.6",
+      "Avalonia.Wayland >= 12.1.6",
       "AvaloniaUI.DiagnosticsSupport >= 2.2.3",
       "CommunityToolkit.Mvvm >= 8.4.2",
       "LiveChartsCore.SkiaSharpView.Avalonia >= 2.2.0",
@@ -3532,28 +3595,30 @@
     ]
   },
   "packageFolders": {
-    "/home/karl/avalonia/.state/nuget/packages": {}
+    "/home/luk/Projects/programming/csharp/.dotnet/nuget/packages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/karl/avalonia/projects/Serial_Port_Plotter/AvaloniaSerDem/AvaloniaSerDem.csproj",
+      "projectUniqueName": "/home/luk/Projects/programming/csharp/assignment2/AvaloniaSerDem/AvaloniaSerDem.csproj",
       "projectName": "AvaloniaSerDem",
-      "projectPath": "/home/karl/avalonia/projects/Serial_Port_Plotter/AvaloniaSerDem/AvaloniaSerDem.csproj",
-      "packagesPath": "/home/karl/avalonia/.state/nuget/packages",
-      "outputPath": "/home/karl/avalonia/projects/Serial_Port_Plotter/AvaloniaSerDem/obj/",
+      "projectPath": "/home/luk/Projects/programming/csharp/assignment2/AvaloniaSerDem/AvaloniaSerDem.csproj",
+      "packagesPath": "/home/luk/Projects/programming/csharp/.dotnet/nuget/packages",
+      "outputPath": "/home/luk/Projects/programming/csharp/assignment2/AvaloniaSerDem/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/home/karl/avalonia/.state/.nuget/NuGet/NuGet.Config"
+        "/home/luk/Projects/programming/csharp/.sandbox-home/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
       ],
       "sources": {
+        "/nix/store/yn6nc5rcbm410swyv98377b8yl9y7rsl-dotnet-sdk-10.0.401/share/dotnet/library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {}
         }
@@ -3568,10 +3633,11 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.100"
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net10.0": {
+        "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
           "Avalonia": {
@@ -3587,6 +3653,10 @@
             "version": "[12.1.6, )"
           },
           "Avalonia.Themes.Fluent": {
+            "target": "Package",
+            "version": "[12.1.6, )"
+          },
+          "Avalonia.Wayland": {
             "target": "Package",
             "version": "[12.1.6, )"
           },
@@ -3618,18 +3688,12 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
-        "downloadDependencies": [
-          {
-            "name": "Microsoft.AspNetCore.App.Ref",
-            "version": "[10.0.14, 10.0.14]"
-          }
-        ],
         "frameworkReferences": {
           "Microsoft.NETCore.App": {
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/nix/store/yn6nc5rcbm410swyv98377b8yl9y7rsl-dotnet-sdk-10.0.401/share/dotnet/sdk/10.0.401/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",
