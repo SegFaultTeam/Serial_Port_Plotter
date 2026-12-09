@@ -42,7 +42,7 @@ public partial class MainViewModel : ViewModelBase
             count++;
         }
 
-        while (RecentSamples.Count > 50)
+        while (RecentSamples.Count > RECENT_SAMPLES_MAX)
         {
             RecentSamples.RemoveAt(0);
         }

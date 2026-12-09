@@ -24,7 +24,7 @@ public partial class MainViewModel : ViewModelBase
 
     private const int TIMER_INTERVAL_MS = 50;
     private const int MAX_SAMPLES_PER_SEC = 1000;
-
+    private const int RECENT_SAMPLES_MAX = 30;
 
     private readonly ConcurrentQueue<(double Time, Sample Sample)> _queue = new();
     private readonly DispatcherTimer _timer;
@@ -55,7 +55,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private string? _errorMessage = "";
     public INotificationManager? Notifications { get; set; }
- 
+
     public ObservableCollection<string> RecentSamples { get; } = new();
 
 
