@@ -9,8 +9,8 @@
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
         Title="Pico Monitor"
+        WindowState="Maximized"
         SizeToContent="Manual">
-
     <Design.DataContext>
         <vm:MainViewModel />
     </Design.DataContext>
@@ -20,7 +20,6 @@
 
 
     <DockPanel>
-
         <!-- Connection bar -->
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8">
             <TextBlock Text="Port:" VerticalAlignment="Center" Margin="10, 10, 0, 0" />
