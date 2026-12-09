@@ -2,7 +2,6 @@
 #include "pico/stdlib.h"
 #include <cstdint>
 #include <hardware/gpio.h>
-#include <iostream>
 #include <pico/error.h>
 #include <pico/stdio.h>
 #include <pico/stdio_usb.h>
@@ -13,10 +12,17 @@ UsbHost::UsbHost(std::array<std::unique_ptr<ISensor>, 3> &&Sensors_List, uint8_t
 
 uint32_t UsbHost::time_for_sampling() {
   if (Sensors_List[active_channel]->ToString() == "DHT22") {
-    return 500'000;
+    return 250'000;
   } else {
-    return 250;
+    return 250'000;
   }
+}
+
+void UsbHost::ListSensors(){
+    stdio_printf("%lu\n", Sensors_List.size());
+    for (auto &v : Sensors_List) {
+        stdio_printf("%lu\n", v->ToString());
+    }
 }
 
 bool UsbHost::choose_ch(char ch) {
@@ -111,8 +117,11 @@ void UsbHost::run() {
           stdio_printf("%c;%lu\n", toSent, val.value());
         }
       } else {
-          if (ch == LED) {
+          if (ch == LED_ID) {
               gpio_xor_mask(1UL << led_pin);
+          }
+          else if (ch == SENSORS_ID) {
+              ListSensors();
           }
           else if (!choose_ch(ch)) {
               stdio_printf("%c\n", ERR_ID);
