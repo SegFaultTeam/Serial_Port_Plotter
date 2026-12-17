@@ -23,10 +23,12 @@ public class PicoDevice : IDisposable
     public event Action<Sample>? SampleReceived;
     public event Action<Exception>? ErrorOccurred;
 
-    public PicoDevice()
+    public PicoDevice(SerialConnection serialConnection, SampleFactory sampleFactory)
     {
-        _connection = new();
-        _factory = new();
+        ArgumentNullException.ThrowIfNull(serialConnection);
+         ArgumentNullException.ThrowIfNull(sampleFactory);
+        _connection = serialConnection;
+        _factory = sampleFactory;
 
         _connection.LineReceived += OnLineReceived;
         _connection.ErrorOccurred += OnErrorOccurred;

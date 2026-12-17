@@ -28,7 +28,7 @@ public partial class MainViewModel : ViewModelBase
 
     private readonly ConcurrentQueue<(double Time, Sample Sample)> _queue = new();
     private readonly DispatcherTimer _timer;
-    private readonly PicoDevice _device = new();
+    private readonly PicoDevice _device;
     private readonly Dictionary<string, SensorViewModel> _sensors = new();
     private readonly Stopwatch _clock = new();
 
@@ -86,9 +86,10 @@ public partial class MainViewModel : ViewModelBase
     };
     // Constructor
 
-    public MainViewModel()
+    public MainViewModel(PicoDevice picoDevice)
     {
-
+        ArgumentNullException.ThrowIfNull(picoDevice);
+        _device = picoDevice;
         _device.ErrorOccurred += OnConnectionError;
         _device.SampleReceived += OnSampleReceived;
         RefreshPorts();
