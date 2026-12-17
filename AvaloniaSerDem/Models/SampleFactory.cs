@@ -1,28 +1,27 @@
 using System;
 using System.Collections.Generic;
-using AvaloniaSerDem.Models;
 
-namespace AvaloniaSerDem.Services;
+namespace AvaloniaSerDem.Models;
 
 public class SampleFactory
 {
-    private readonly Dictionary<string, Func<int, Sample>> _creators;
+    private readonly Dictionary<string, Func<int,DateTime, Sample>> _creators;
 
     public SampleFactory()
     {
         _creators = new()
         {
-            ["T"] = raw => new TemperatureSample(raw),
+            ["T"] = (raw, time) => new TemperatureSample(raw, time),
 
-            ["U"] = raw => new UltrasonicSample(raw),
+            ["U"] = (raw, time) => new UltrasonicSample(raw, time),
 
 
-            ["L"] = raw => new LightSample(raw)
+            ["L"] = (raw, time) => new LightSample(raw, time)
         };
 
     }
 
-    public Sample? Create(string line)
+    public Sample? Create(string line, DateTime time)
     {
         if (string.IsNullOrWhiteSpace(line)) return null;
 
@@ -32,7 +31,7 @@ public class SampleFactory
 
         if (!_creators.TryGetValue(parts[0], out var creator)) return null;
 
-        return creator(raw);
+        return creator(raw, time);
     }
 
     public bool IsSupported(string code) {

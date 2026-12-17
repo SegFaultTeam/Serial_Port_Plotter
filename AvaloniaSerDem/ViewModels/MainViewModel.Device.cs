@@ -37,15 +37,6 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand(CanExecute = nameof(CanDisconnect))]
     private void ToggleSampling()
     {
-        if (IsSampling)
-        {
-            _device.StopSampling();
-        }
-        else
-        {
-            _device.StartSampling();
-        }
-
         IsSampling = !IsSampling;
     }
 

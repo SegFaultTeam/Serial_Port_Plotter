@@ -1,8 +1,9 @@
 namespace AvaloniaSerDem.Models;
 
+using System;
 public class UltrasonicSample : Sample
 {
-    public UltrasonicSample(int rawValue) : base(rawValue) { }
+    public UltrasonicSample(int rawValue, DateTime time) : base(rawValue, time) { }
 
     public override string SensorName
     {

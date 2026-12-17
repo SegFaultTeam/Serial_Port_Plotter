@@ -35,7 +35,7 @@ public class SerialConnection : IDisposable
             _port.NewLine = "\n";
             _port.ReadTimeout = 500;
             _port.WriteTimeout = 500;
-            _port.DtrEnable = true;
+            //_port.DtrEnable = true;
 
             _port.Open();
 
