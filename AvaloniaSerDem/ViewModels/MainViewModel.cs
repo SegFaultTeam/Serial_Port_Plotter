@@ -37,6 +37,32 @@ public partial class MainViewModel : ViewModelBase
     private string _selectedPort = "";
 
 
+    //CHANGED
+    [ObservableProperty]
+    private string _selectedSensorSQL = "";
+
+    [ObservableProperty]
+    private string _dateFromSql = "";
+
+    [ObservableProperty]
+    private string _timeFromSql = "";
+
+
+    [ObservableProperty]
+    private string _dateToSql = "";
+
+    [ObservableProperty]
+    private string _timeToSql = "";
+
+    [RelayCommand]
+    void load()
+    {
+        //do staff
+    }
+
+    
+    //CHANGED
+
 
     [ObservableProperty]
     private string _baudRateInput = "";

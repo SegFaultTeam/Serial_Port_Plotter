@@ -21,70 +21,156 @@
 
     <DockPanel>
         <!-- Connection bar -->
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8">
-            <TextBlock Text="Port:" VerticalAlignment="Center" Margin="10, 10, 0, 0" />
-            <ComboBox Width="220"
-                    ItemsSource="{Binding AvailablePorts}"
-                    SelectedItem="{Binding SelectedPort}"
-                    Margin="0, 10, 0, 0"
-                    Background="Black" BorderBrush="#C9B3E6" />
-            <Button Content="Refresh" Foreground="#3C1F5C" Background="#EDE4F7" Command="{Binding RefreshPortsCommand}" Margin="0, 5, 0, 0" />
+        <StackPanel DockPanel.Dock="Top" Orientation="Vertical" Spacing="12" Margin="10">
+            <StackPanel Orientation="Horizontal" Spacing="24">
+                <TextBlock Text="CONNECTION" Foreground="Gray" VerticalAlignment="Center" Width="100" />
+                <StackPanel Spacing="6" Orientation="Horizontal">
+                    <TextBlock Text="Port:" VerticalAlignment="Center"/>
+                    <ComboBox Width="220"
+                            ItemsSource="{Binding AvailablePorts}"
+                            SelectedItem="{Binding SelectedPort}"
+                            Background="Black" BorderBrush="#C9B3E6" />
+                    <Button Content="Refresh" Foreground="#3C1F5C" Background="#EDE4F7" Command="{Binding RefreshPortsCommand}" />
+                </StackPanel>
 
-            <TextBlock Text="BaudRate:" VerticalAlignment="Center" Margin="16,5,0,0" />
-            <TextBox Width="70" BorderThickness="0.51" Text="{Binding BaudRateInput}" Height="10" Background="Black" BorderBrush="#C9B3E6" Margin="0,5,0,0" />
-            
-            <Button Content="Connect" Foreground="White" Background="#6B4FA0" Command="{Binding ConnectCommand}" Margin="10,5,0,0" />
-            <Button Content="Disconnect" Foreground="#3C1F5C" Background="#EDE4F7" Command="{Binding DisconnectCommand}" Margin="6,5,0,0" />
-            <TextBlock Text="{Binding StatusConnections}" FontWeight="Bold" Foreground="#5B2A8F" Margin="15, 15, 75, 0" />
-           
+                <StackPanel Spacing="6" Orientation="Horizontal">
+                    <TextBlock Text="BaudRate:" VerticalAlignment="Center"/>
+                    <TextBox Width="70" BorderThickness="0.51" Text="{Binding BaudRateInput}" Height="10" Background="Black" BorderBrush="#C9B3E6"/>
+                </StackPanel>
+                <StackPanel Spacing="6" Orientation="Horizontal">    
+                    <Button Content="Connect" Foreground="White" Background="#6B4FA0" Command="{Binding ConnectCommand}"/>
+                    <Button Content="Disconnect" Foreground="#3C1F5C" Background="#EDE4F7" Command="{Binding DisconnectCommand}" />
+                </StackPanel>
+            </StackPanel>
 
-            <ListBox ItemsSource="{Binding SensorsList}" SelectedItem="{Binding SelectedSensor}" Background="Transparent">
-                <ListBox.Styles>
-                    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#3C1F5C" />
-                    </Style>
-                </ListBox.Styles>
-                <ListBox.Resources>
-                    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFill" Color="#EDE4F7" />
-                    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedStroke" Color="#EDE4F7" />
-                </ListBox.Resources>
-                <ListBox.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal" Spacing="4" />
-                    </ItemsPanelTemplate>
-                </ListBox.ItemsPanel>
-                <ListBox.ItemTemplate>
-                    <DataTemplate x:DataType="x:String">
-                        <LayoutTransformControl LayoutTransform="scale(0.8)">
-                            <RadioButton Content="{Binding}" FontSize="13" MinHeight="26"
-                                        IsChecked="{Binding $parent[ListBoxItem].IsSelected}"
-                                        IsHitTestVisible="False" />
-                        </LayoutTransformControl>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-
-
-            <Button Content="{Binding LedButtonText}" Margin="105,5,0,0" Foreground="#3C1F5C" Command="{Binding ToggleLedCommand}" Background="#EDE4F7" />
-            <Button Content="{Binding SamplingButtonText}" Command="{Binding ToggleSamplingCommand}" Margin="18,5,0,0" Foreground="White" Background="#6B4FA0" />
+            <StackPanel Orientation="Horizontal" Spacing="24">
+                <TextBlock Text="DEVICE" Foreground="Gray" VerticalAlignment="Center" Width="100"/>
+                <StackPanel Spacing="6" Orientation="Horizontal">
+                    <ListBox ItemsSource="{Binding SensorsList}" SelectedItem="{Binding SelectedSensor}" Background="Transparent">
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#3C1F5C" />
+                            </Style>
+                        </ListBox.Styles>
+                        <ListBox.Resources>
+                            <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFill" Color="#EDE4F7" />
+                            <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedStroke" Color="#EDE4F7" />
+                        </ListBox.Resources>
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="4" />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <LayoutTransformControl LayoutTransform="scale(0.8)">
+                                    <RadioButton Content="{Binding}" FontSize="13" MinHeight="26"
+                                                IsChecked="{Binding $parent[ListBoxItem].IsSelected}"
+                                                IsHitTestVisible="False"/>
+                                </LayoutTransformControl>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+                <StackPanel Spacing="6" Orientation="Horizontal">
+                    <Button Content="{Binding LedButtonText}" Foreground="#3C1F5C" Command="{Binding ToggleLedCommand}" Background="#EDE4F7" />
+                    <Button Content="{Binding SamplingButtonText}" Command="{Binding ToggleSamplingCommand}" Foreground="White" Background="#6B4FA0" />
+                </StackPanel>
+            </StackPanel>
         </StackPanel>
 
         
-
-
-        <!-- Raw sample log -->
-        <Border DockPanel.Dock="Right" BorderThickness="0, 1, 1, 1" BorderBrush="#C9B3E6" Margin="0, 0, 6, 11">
-            <DockPanel Margin="10,0,0,0" >
-                <TextBlock Text="Recent samples"
-                FontWeight="Bold" Margin="0,10,15,0" DockPanel.Dock="Top" />
-                <ListBox ItemsSource="{Binding RecentSamples}" />
+        <StackPanel Orientation="Horizontal" Spacing="33" Margin="25, 7, 0, 7" DockPanel.Dock="Bottom">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <TextBlock Text="PicoMonitor: " VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding StatusConnections}" VerticalAlignment="Center" Foreground="#AD62FD"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <TextBlock Text="Database: " VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding StatusConnections}" VerticalAlignment="Center" Foreground="#AD62FD"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <TextBlock Text="Saved:" VerticalAlignment="Center"/>
+                <TextBlock Text="1234 samples" VerticalAlignment="Center" Foreground="#AD62FD"/>
+            </StackPanel>
+        </StackPanel>
+        
+        <TabControl >
+            <!-- Raw sample log -->
+            <DockPanel HorizontalSpacing="10" Margin="10" >
+                <!-- Chart -->
+                <Border Width="230" DockPanel.Dock="Right" BorderThickness="1" CornerRadius="10" BorderBrush="#C9B3E6" Padding="0, 10, 0, 0">
+                    <DockPanel VerticalSpacing="10" Width="215" HorizontalAlignment="Center">
+                        <TextBlock Text="Recent samples" FontWeight="Bold" HorizontalAlignment="Center" DockPanel.Dock="Top" />
+                        <ListBox ItemsSource="{Binding RecentSamples}" FontSize="18" Background="Black" HorizontalAlignment="Right" DockPanel.Dock="Bottom" FontStretch="UltraCondensed" Width="180"/>
+                    </DockPanel>
+                </Border> 
+                <!-- Chart -->
+                <Border DockPanel.Dock="Left" BorderBrush="#C9B3E6" BorderThickness="1" CornerRadius="10">
+                    <lvc:CartesianChart Series="{Binding Series}" />
+                </Border>
             </DockPanel>
-        </Border>
-        <!-- Chart -->
-        <Border DockPanel.Dock="Left" Margin="10, 0, 0, 10"
-                BorderBrush="#C9B3E6" BorderThickness="1" CornerRadius="4">
-            <lvc:CartesianChart Series="{Binding Series}" />
-        </Border>
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10" Spacing="20">
+                    <StackPanel Orientation="Vertical" Spacing="3">
+                        <TextBlock Foreground="Gray" Text="Sensor"/>
+                        <ComboBox
+                                ItemsSource="{Binding SensorsList}"
+                                SelectedItem="{Binding SelectedSensorSQL}"
+                                BorderBrush="#C9B3E6"/>
+                    </StackPanel>
 
+                    <StackPanel Orientation="Vertical" Spacing="3">
+                        <TextBlock Foreground="Gray" Text="From"/>
+                        <StackPanel Orientation="Horizontal" Spacing="3">
+                            <TextBox Width="140" BorderThickness="0.51" Text="{Binding DateFromSql}" Height="10" BorderBrush="#C9B3E6" PlaceholderText="16-12-2006"/>
+                            <TextBox Width="70" BorderThickness="0.51" Text="{Binding TimeFromSql}" Height="10" BorderBrush="#C9B3E6" PlaceholderText="09:00"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" Spacing="3">
+                        <TextBlock Foreground="Gray" Text="To"/>
+                        <StackPanel Orientation="Horizontal" Spacing="3">
+                            <TextBox Width="140" BorderThickness="0.51" Text="{Binding DateToSql}" Height="10" BorderBrush="#C9B3E6" PlaceholderText="05-07-2007" />
+                            <TextBox Width="70" BorderThickness="0.51" Text="{Binding TimeToSql}" Height="10" BorderBrush="#C9B3E6" PlaceholderText="10:00"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="" />
+                        <Button Content="Load" Command="{Binding loadCommand}" Foreground="White" Background="#6B4FA0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Width="230" DockPanel.Dock="Right" BorderThickness="1" CornerRadius="10" BorderBrush="#C9B3E6" Padding="0, 10, 0, 0">
+                    <StackPanel Spacing="10" Width="215" HorizontalAlignment="Center">
+                        <TextBlock Text="Statistics" FontWeight="Bold" FontSize="21" HorizontalAlignment="Left" DockPanel.Dock="Top" />
+                        <Border Width="215" Height="300" BorderThickness="1" CornerRadius="10" BorderBrush="#C9B3E6" Padding="10">
+                            <StackPanel Orientation="Vertical" Spacing="20" HorizontalAlignment="Center" Width="200">
+                                <TextBlock Text="{Binding SelectedSensorSQL}" Foreground="#AD62FD" FontSize="19" HorizontalAlignment="Left" />
+                                <StackPanel Orientation="Horizontal" Background="Red">
+                                    <TextBlock Text="Count" Foreground="Gray" HorizontalAlignment="Left" Width="120" FontSize="18" />
+                                    <TextBlock Text="1234" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Min" Foreground="Gray" HorizontalAlignment="Left" Width="120" FontSize="18" />
+                                    <TextBlock Text="0.00" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Max" Foreground="Gray" HorizontalAlignment="Left" Width="120" FontSize="18"/>
+                                    <TextBlock Text="100.00" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Avg" Foreground="Gray" HorizontalAlignment="Left" Width="12z 0" FontSize="18"/>
+                                    <TextBlock Text="50.00" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border> 
+                <Border DockPanel.Dock="Left" BorderBrush="#C9B3E6" BorderThickness="1" CornerRadius="10">
+                    <lvc:CartesianChart Series="{Binding Series}" />
+                </Border>
+            </DockPanel>
+        </TabControl>
     </DockPanel>
 </Window>
