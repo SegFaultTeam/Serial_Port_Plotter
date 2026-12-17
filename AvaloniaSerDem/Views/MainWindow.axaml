@@ -160,7 +160,7 @@
                                     <TextBlock Text="100.00" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="Avg" Foreground="Gray" HorizontalAlignment="Left" Width="12z 0" FontSize="18"/>
+                                    <TextBlock Text="Avg" Foreground="Gray" HorizontalAlignment="Left" Width="120" FontSize="18"/>
                                     <TextBlock Text="50.00" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
                                 </StackPanel>
                             </StackPanel>
