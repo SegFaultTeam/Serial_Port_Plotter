@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace AvaloniaSerDem.Models;
 
@@ -28,10 +29,12 @@ public class SampleFactory
         var parts = line.Trim().Split(";");
         if (parts.Length != 2) return null;
         if (!int.TryParse(parts[1], out int raw)) return null;
+        return GetSample(parts[0], raw, time);
+    }
 
-        if (!_creators.TryGetValue(parts[0], out var creator)) return null;
-
-        return creator(raw, time);
+    public Sample? GetSample(string code, int raw, DateTime time) {
+        if (!_creators.ContainsKey(code)) return null;
+        return _creators[code](raw, time);
     }
 
     public bool IsSupported(string code) {
