@@ -23,6 +23,7 @@
     </PackageReference>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="LiveChartsCore.SkiaSharpView.Avalonia" Version="2.2.0" />
+    <PackageReference Include="Shirasagi0012.Material3Expressive.Avalonia" Version="0.3.0" />
     <PackageReference Include="System.IO.Ports" Version="11.0.0" />
   </ItemGroup>
 </Project>

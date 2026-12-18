@@ -42,7 +42,7 @@ public partial class MainViewModel : ViewModelBase
     private string _selectedSensorSQL = "";
 
     [ObservableProperty] private DateTime _dateFromSql;
-    [ObservableProperty] private TimeSpan _timeFromSql;
+    [ObservableProperty] private TimeOnly _timeFromSql;
 
     [ObservableProperty] private DateTime _dateToSql;
     [ObservableProperty] private TimeSpan _timeToSql;
