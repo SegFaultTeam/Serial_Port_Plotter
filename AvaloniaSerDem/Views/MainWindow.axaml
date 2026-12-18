@@ -38,7 +38,7 @@
                     <TextBlock Text="BaudRate:" VerticalAlignment="Center"/>
                     <TextBox Width="90" BorderThickness="0.51" Text="{Binding BaudRateInput}" Height="50" BorderBrush="#C9B3E6" ScrollViewer.VerticalScrollBarVisibility="Disabled" />
                 </StackPanel>
-                <StackPanel Spacing="6" Orientation="Horizontal">
+                <StackPanel Spacing="6" Orientation="Horizontal">    
                     <Button Content="Connect" Foreground="White" Background="#6B4FA0" Command="{Binding ConnectCommand}"/>
                     <Button Content="Disconnect" Foreground="#3C1F5C" Background="#EDE4F7" Command="{Binding DisconnectCommand}" />
                 </StackPanel>
@@ -80,7 +80,7 @@
             </StackPanel>
         </StackPanel>
 
-
+        
         <StackPanel Orientation="Horizontal" Spacing="33" Margin="25, 7, 0, 7" DockPanel.Dock="Bottom">
             <StackPanel Orientation="Horizontal" Spacing="4">
                 <TextBlock Text="PicoMonitor: " VerticalAlignment="Center"/>
@@ -88,14 +88,14 @@
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="4">
                 <TextBlock Text="Database: " VerticalAlignment="Center"/>
-                <TextBlock Text="{Binding StatusConnections}" VerticalAlignment="Center" Foreground="#AD62FD"/>
+                <TextBlock Text="{Binding StatusConnectionsSQL}" VerticalAlignment="Center" Foreground="#AD62FD"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="4">
                 <TextBlock Text="Saved:" VerticalAlignment="Center"/>
-                <TextBlock Text="1234 samples" VerticalAlignment="Center" Foreground="#AD62FD"/>
+                <TextBlock Text="{Binding AmmSamplesSql, StringFormat='{}{0} samples'}" VerticalAlignment="Center" Foreground="#AD62FD"/>
             </StackPanel>
         </StackPanel>
-
+        
         <TabControl >
             <!-- Raw sample log -->
             <TabItem Header="LIVE" Margin="0, 0, 0, 0">
@@ -106,7 +106,7 @@
                             <TextBlock Text="Recent samples" FontWeight="Bold" HorizontalAlignment="Center" DockPanel.Dock="Top" />
                             <ListBox ItemsSource="{Binding RecentSamples}" FontSize="18" HorizontalAlignment="Right" DockPanel.Dock="Bottom" FontStretch="UltraCondensed" Width="180"/>
                         </DockPanel>
-                    </Border>
+                    </Border> 
                     <!-- Chart -->
                     <Border DockPanel.Dock="Left" BorderBrush="#C9B3E6" BorderThickness="1" CornerRadius="10">
                         <lvc:CartesianChart Series="{Binding Series}" />
@@ -120,16 +120,16 @@
                         <StackPanel Orientation="Vertical" Spacing="3">
                             <TextBlock Foreground="Gray" Text="Sensor"/>
                             <ComboBox Width="220"
-                                    ItemsSource="{Binding SensorsList}"
+                                    ItemsSource="{Binding SensorsListSQL}"
                                     SelectedItem="{Binding SelectedSensorSQL}"
                                     BorderBrush="#C9B3E6"
                                     />
                         </StackPanel>
                            <StackPanel Orientation="Vertical" Spacing="3">
-                            <TextBlock Foreground="Gray" Text="To"/>
+                            <TextBlock Foreground="Gray" Text="From"/>
                             <StackPanel Orientation="Horizontal" Spacing="3">
                                 <CalendarDatePicker Width="140"
-                                                    SelectedDate="{Binding DateToSql}"
+                                                    SelectedDate="{Binding DateFromSql}"
                                                     SelectedDateFormat="Custom"
                                                     CustomDateFormatString="dd-MM-yyyy"
                                                     PlaceholderText="05-07-2007"
@@ -157,10 +157,10 @@
                                                     Height="30"
                                                     BorderBrush="#C9B3E6"/>
                                 <Button>
-                                    <TextBlock Text="{Binding TimeFromSql, StringFormat='{}{0:HH:mm}'}"/>
+                                    <TextBlock Text="{Binding TimeToSql, StringFormat='{}{0:HH:mm}'}"/>
                                     <Button.Flyout>
                                         <Flyout>
-                                            <m3:TimePicker SelectedTime="{Binding TimeFromSql, Mode=TwoWay}" Is24Hour="True"/>
+                                            <m3:TimePicker SelectedTime="{Binding TimeToSql, Mode=TwoWay}" Is24Hour="True"/>
                                         </Flyout>
                                     </Button.Flyout>
                                 </Button>
@@ -179,27 +179,27 @@
                                 <StackPanel Orientation="Vertical" Spacing="20" HorizontalAlignment="Center" Width="200">
                                     <TextBlock Text="{Binding SelectedSensorSQL}" Foreground="#AD62FD" FontSize="19" HorizontalAlignment="Left" />
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Count" Foreground="Gray" HorizontalAlignment="Left" Width="120" FontSize="18" />
-                                        <TextBlock Text="1234" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
+                                        <TextBlock Text="Count" Foreground="Gray" HorizontalAlignment="Left" Width="80" FontSize="18" />
+                                        <TextBlock Text="{Binding CountSamplesSql}" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Min" Foreground="Gray" HorizontalAlignment="Left" Width="120" FontSize="18" />
-                                        <TextBlock Text="0.00" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
+                                        <TextBlock Text="Min" Foreground="Gray" HorizontalAlignment="Left" Width="80" FontSize="18" />
+                                        <TextBlock Text="{Binding MinSensorSQL}" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Max" Foreground="Gray" HorizontalAlignment="Left" Width="120" FontSize="18"/>
-                                        <TextBlock Text="100.00" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
+                                        <TextBlock Text="Max" Foreground="Gray" HorizontalAlignment="Left" Width="80" FontSize="18"/>
+                                        <TextBlock Text="{Binding MaxSensorSQL}" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Avg" Foreground="Gray" HorizontalAlignment="Left" Width="120" FontSize="18"/>
-                                        <TextBlock Text="50.00" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
+                                        <TextBlock Text="Avg" Foreground="Gray" HorizontalAlignment="Left" Width="80" FontSize="18"/>
+                                        <TextBlock Text="{Binding AvgSensorSQL}" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
-                    </Border>
+                    </Border> 
                     <Border DockPanel.Dock="Left" BorderBrush="#C9B3E6" BorderThickness="1" CornerRadius="10">
-                        <lvc:CartesianChart Series="{Binding Series}" />
+                        <lvc:CartesianChart Series="{Binding SeriesSQL}" />
                     </Border>
                 </DockPanel>
             </TabItem>
