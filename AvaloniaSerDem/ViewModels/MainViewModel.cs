@@ -41,18 +41,11 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private string _selectedSensorSQL = "";
 
-    [ObservableProperty]
-    private string _dateFromSql = "";
+    [ObservableProperty] private DateTime _dateFromSql;
+    [ObservableProperty] private TimeSpan _timeFromSql;
 
-    [ObservableProperty]
-    private string _timeFromSql = "";
-
-
-    [ObservableProperty]
-    private string _dateToSql = "";
-
-    [ObservableProperty]
-    private string _timeToSql = "";
+    [ObservableProperty] private DateTime _dateToSql;
+    [ObservableProperty] private TimeSpan _timeToSql;
 
     [RelayCommand]
     void load()
