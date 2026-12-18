@@ -41,11 +41,25 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private string _selectedSensorSQL = "";
 
-    [ObservableProperty] private DateTime _dateFromSql;
-    [ObservableProperty] private TimeOnly _timeFromSql;
+    [ObservableProperty] private DateTime _dateFromSql = DateTime.Today;
+    [ObservableProperty] private TimeOnly _timeFromSql = new(9, 0);
 
-    [ObservableProperty] private DateTime _dateToSql;
-    [ObservableProperty] private TimeSpan _timeToSql;
+    [ObservableProperty] private DateTime _dateToSql = DateTime.Today;
+    [ObservableProperty] private TimeOnly _timeToSql = new(9, 0);
+    public ObservableCollection<string> SensorsListSQL { get; } = new();
+
+    [ObservableProperty] private string _countSamplesSql = "NOT FOUND";
+    [ObservableProperty] private string _minSensorSQL = "NOT FOUND";
+    [ObservableProperty] private string _maxSensorSQL = "NOT FOUND";
+    [ObservableProperty] private string _avgSensorSQL = "NOT FOUND";
+
+    [ObservableProperty] private int _ammSamplesSql = 0;
+    public ObservableCollection<ISeries> SeriesSQL{ get; } = new();
+
+    private bool _isConnectedSQL = false;
+
+    [ObservableProperty]
+    private string _statusConnectionsSQL = "Disconnected";
 
     [RelayCommand]
     void load()
