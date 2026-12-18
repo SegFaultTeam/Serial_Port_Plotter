@@ -24,6 +24,7 @@ public partial class App : Application
         serviceDescriptors.AddSingleton<SampleFactory>();
         serviceDescriptors.AddSingleton<PicoDevice>();
         serviceDescriptors.AddSingleton<MainViewModel>();
+        serviceDescriptors.AddSingleton<HistoryViewModel>();
         var provider = serviceDescriptors.BuildServiceProvider();
         serviceProvider = provider;
         // add 2 recorders !

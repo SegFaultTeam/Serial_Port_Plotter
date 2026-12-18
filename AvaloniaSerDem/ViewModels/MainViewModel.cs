@@ -31,12 +31,14 @@ public partial class MainViewModel : ViewModelBase
     private readonly PicoDevice _device;
     private readonly Dictionary<string, SensorViewModel> _sensors = new();
     private readonly Stopwatch _clock = new();
-
+    public HistoryViewModel HistoryViewModel { get; }
     public ObservableCollection<string> AvailablePorts { get; } = new();
     [ObservableProperty]
     private string _selectedPort = "";
 
+    [ObservableProperty]
 
+    private bool _isHistoricMode;
 
     [ObservableProperty]
     private string _baudRateInput = "";
@@ -86,12 +88,16 @@ public partial class MainViewModel : ViewModelBase
     };
     // Constructor
 
-    public MainViewModel(PicoDevice picoDevice)
+    public MainViewModel(PicoDevice picoDevice, HistoryViewModel historyViewModel)
     {
         ArgumentNullException.ThrowIfNull(picoDevice);
+        ArgumentNullException.ThrowIfNull(historyViewModel);
         _device = picoDevice;
         _device.ErrorOccurred += OnConnectionError;
         _device.SampleReceived += OnSampleReceived;
+
+        HistoryViewModel = historyViewModel;
+
         RefreshPorts();
         _timer = new();
         _timer.Interval = TimeSpan.FromMilliseconds(TIMER_INTERVAL_MS);

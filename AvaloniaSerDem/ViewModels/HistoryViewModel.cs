@@ -6,6 +6,10 @@ using AvaloniaSerDem.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using LiveChartsCore;
 using CommunityToolkit.Mvvm.Input;
+using LiveChartsCore.Kernel;
+using System.Collections.Generic;
+using LiveChartsCore.Defaults;
+using LiveChartsCore.SkiaSharpView;
 namespace AvaloniaSerDem.ViewModels;
 
 public partial class HistoryViewModel : ViewModelBase
@@ -28,6 +32,11 @@ public partial class HistoryViewModel : ViewModelBase
 
     private bool _isLoading;
 
+    [ObservableProperty]
+
+    private string? _errorMessage;
+
+    public Axis[] XAxes { get; } = new Axis[] { new DateTimeAxis(TimeSpan.FromMinutes(1), (DateTime date) => date.ToString("HH:mm:ss")) };
 
     public ObservableCollection<SensorStatistics> Stats { get; } = new();
    public ObservableCollection<ISeries> Series{ get; } = new();
@@ -45,6 +54,7 @@ public partial class HistoryViewModel : ViewModelBase
     private async Task LoadAsync()
     {
         IsLoading = true;
+        ErrorMessage = null;
         var LocalStart = Start.ToUniversalTime();
         var LocalEnd = End.ToUniversalTime();
 
@@ -54,11 +64,24 @@ public partial class HistoryViewModel : ViewModelBase
 
             Stats.Clear();
 
-            foreach(var stat in stats) {
+            foreach (var stat in stats)
+            {
                 Stats.Add(stat);
             }
-        } catch(Exception) {
+            List<DateTimePoint> timePoints = new();
+            foreach (var sample in samples)
+            {
+                timePoints.Add(new DateTimePoint(sample.Time.ToLocalTime(), sample.Value));
+            }
 
+            LineSeries<DateTimePoint> lineSeries = new();
+            lineSeries.Values = timePoints;
+            lineSeries.GeometrySize = 0;
+            Series.Clear();
+            Series.Add(lineSeries);
+
+        } catch(Exception ex) {
+            ErrorMessage = $"Could not fetch data from the database: {ex.Message}";
         } finally {
             IsLoading = false;
         }
