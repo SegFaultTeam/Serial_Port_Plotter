@@ -31,6 +31,8 @@ public partial class MainViewModel : ViewModelBase
         {
             AvailablePorts.Add(port);
         }
+
+        AvailablePorts.Add("/tmp/ttyPICO");
     }
 
     [RelayCommand(CanExecute = nameof(CanConnect))]

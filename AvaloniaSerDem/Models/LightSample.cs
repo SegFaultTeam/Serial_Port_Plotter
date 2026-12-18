@@ -1,8 +1,10 @@
+using System;
+
 namespace AvaloniaSerDem.Models;
 
 public class LightSample : Sample
 {
-    public LightSample(int rawValue) : base(rawValue) { }
+    public LightSample(int rawValue, DateTime time) : base(rawValue, time) { }
 
     public override string SensorName
     {

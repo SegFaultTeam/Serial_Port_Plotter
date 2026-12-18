@@ -22,6 +22,7 @@ public partial class MainViewModel : ViewModelBase
 
     private void OnSampleReceived(Sample sample)
     {
+        if (!IsSampling) return;
         double time = _clock.Elapsed.TotalSeconds;
 
         _queue.Enqueue((time, sample));
@@ -36,7 +37,7 @@ public partial class MainViewModel : ViewModelBase
             _sensors.TryGetValue(item.Sample.Code, out var sensor);
             if (sensor != null)
             {
-                sensor.AddSample(item.Time, item.Sample.RawValue);
+                sensor.AddSample(item.Time, item.Sample.Value);
             }
              RecentSamples.Insert(0, $"{item.Sample.SensorName}: {item.Sample.Value:F1} {item.Sample.Unit}");
             count++;

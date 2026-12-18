@@ -1,8 +1,9 @@
 namespace AvaloniaSerDem.Models;
 
+using System;
 public class TemperatureSample : Sample
 {
-    public TemperatureSample(int rawValue) : base(rawValue) { }
+    public TemperatureSample(int rawValue, DateTime time) : base(rawValue, time) { }
 
     public override string SensorName
     {

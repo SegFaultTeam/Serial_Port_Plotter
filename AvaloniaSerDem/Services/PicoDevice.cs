@@ -19,15 +19,16 @@ public class PicoDevice : IDisposable
     private readonly SampleFactory _factory;
     private TaskCompletionSource<string>? _task;
     private TaskCompletionSource<string>? _sensorsTask;
-    private volatile bool _isSampling;
 
     public event Action<Sample>? SampleReceived;
     public event Action<Exception>? ErrorOccurred;
 
-    public PicoDevice()
+    public PicoDevice(SerialConnection serialConnection, SampleFactory sampleFactory)
     {
-        _connection = new();
-        _factory = new();
+        ArgumentNullException.ThrowIfNull(serialConnection);
+         ArgumentNullException.ThrowIfNull(sampleFactory);
+        _connection = serialConnection;
+        _factory = sampleFactory;
 
         _connection.LineReceived += OnLineReceived;
         _connection.ErrorOccurred += OnErrorOccurred;
@@ -69,16 +70,7 @@ public class PicoDevice : IDisposable
 
     public void Disconnect()
     {
-        StopSampling();
         _connection.Close();
-    }
-    public void StartSampling()
-    {
-        _isSampling = true;
-    }
-    public void StopSampling()
-    {
-        _isSampling = false;
     }
 
     public async Task ToggleLed()
@@ -100,6 +92,7 @@ public class PicoDevice : IDisposable
 
     private void OnLineReceived(string line)
     {
+        var time = Time.GetTime();
         var SensorsTaskLocal = _sensorsTask;
         var localTask = _task;
         if (localTask != null)
@@ -118,8 +111,7 @@ public class PicoDevice : IDisposable
             return;
         }
 
-        if (!_isSampling) return;
-        var sample = _factory.Create(line);
+        var sample = _factory.Create(line, time);
         if (sample == null)
         {
             return;

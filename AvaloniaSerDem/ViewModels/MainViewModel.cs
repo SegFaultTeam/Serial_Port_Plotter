@@ -28,47 +28,14 @@ public partial class MainViewModel : ViewModelBase
 
     private readonly ConcurrentQueue<(double Time, Sample Sample)> _queue = new();
     private readonly DispatcherTimer _timer;
-    private readonly PicoDevice _device = new();
+    private readonly PicoDevice _device;
+    private readonly SampleRecorder _recorder;
     private readonly Dictionary<string, SensorViewModel> _sensors = new();
     private readonly Stopwatch _clock = new();
-
+    public HistoryViewModel History { get; }
     public ObservableCollection<string> AvailablePorts { get; } = new();
     [ObservableProperty]
     private string _selectedPort = "";
-
-
-    //CHANGED
-    [ObservableProperty]
-    private string _selectedSensorSQL = "";
-
-    [ObservableProperty] private DateTime _dateFromSql = DateTime.Today;
-    [ObservableProperty] private TimeOnly _timeFromSql = new(9, 0);
-
-    [ObservableProperty] private DateTime _dateToSql = DateTime.Today;
-    [ObservableProperty] private TimeOnly _timeToSql = new(9, 0);
-    public ObservableCollection<string> SensorsListSQL { get; } = new();
-
-    [ObservableProperty] private string _countSamplesSql = "NOT FOUND";
-    [ObservableProperty] private string _minSensorSQL = "NOT FOUND";
-    [ObservableProperty] private string _maxSensorSQL = "NOT FOUND";
-    [ObservableProperty] private string _avgSensorSQL = "NOT FOUND";
-
-    [ObservableProperty] private int _ammSamplesSql = 0;
-    public ObservableCollection<ISeries> SeriesSQL{ get; } = new();
-
-    private bool _isConnectedSQL = false;
-
-    [ObservableProperty]
-    private string _statusConnectionsSQL = "Disconnected";
-
-    [RelayCommand]
-    void load()
-    {
-        //do staff
-    }
-
-    
-    //CHANGED
 
 
     [ObservableProperty]
@@ -119,11 +86,18 @@ public partial class MainViewModel : ViewModelBase
     };
     // Constructor
 
-    public MainViewModel()
+    public MainViewModel(PicoDevice picoDevice, HistoryViewModel historyViewModel, SampleRecorder sampleRecorder)
     {
-
+        ArgumentNullException.ThrowIfNull(picoDevice);
+        ArgumentNullException.ThrowIfNull(historyViewModel);
+        ArgumentNullException.ThrowIfNull(sampleRecorder);
+        _device = picoDevice;
         _device.ErrorOccurred += OnConnectionError;
         _device.SampleReceived += OnSampleReceived;
+        _recorder = sampleRecorder;
+        _recorder.ErrorOccurred += OnConnectionError;
+        History = historyViewModel;
+
         RefreshPorts();
         _timer = new();
         _timer.Interval = TimeSpan.FromMilliseconds(TIMER_INTERVAL_MS);
