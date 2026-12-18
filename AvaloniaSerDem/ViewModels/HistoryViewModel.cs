@@ -10,6 +10,7 @@ using LiveChartsCore.Kernel;
 using System.Collections.Generic;
 using LiveChartsCore.Defaults;
 using LiveChartsCore.SkiaSharpView;
+using System.Linq;
 namespace AvaloniaSerDem.ViewModels;
 
 public partial class HistoryViewModel : ViewModelBase
@@ -18,12 +19,27 @@ public partial class HistoryViewModel : ViewModelBase
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(LoadCommand))]
-    private DateTime _start = DateTime.Now.AddHours(-1);
+    private DateTime? _dateStart = DateTime.Today;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(LoadCommand))]
-    private DateTime _end = DateTime.Now;
+    private DateTime? _dateEnd = DateTime.Today;
 
+
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(LoadCommand))]
+    private TimeSpan? _timeStart = DateTime.Now.TimeOfDay - TimeSpan.FromHours(1);
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(LoadCommand))]
+    private TimeSpan? _timeEnd = DateTime.Now.TimeOfDay;
+
+    public DateTime Start  => DateStart.Value.Date + TimeStart.Value;
+    public DateTime End => DateEnd.Value.Date + TimeEnd.Value;
+
+
+    public IReadOnlyList<string> Sensors { get; } = new string[] { "L", "T", "U" };
     [ObservableProperty]
 
     private string _selectedSensor = "L";
@@ -35,6 +51,10 @@ public partial class HistoryViewModel : ViewModelBase
     [ObservableProperty]
 
     private string? _errorMessage;
+
+
+    [ObservableProperty]
+    private SensorStatistics? _selectedStats;
 
     public Axis[] XAxes { get; } = new Axis[] { new DateTimeAxis(TimeSpan.FromMinutes(1), (DateTime date) => date.ToString("HH:mm:ss")) };
 
@@ -58,7 +78,8 @@ public partial class HistoryViewModel : ViewModelBase
         var LocalStart = Start.ToUniversalTime();
         var LocalEnd = End.ToUniversalTime();
 
-        try {
+        try
+        {
             var samples = await _sampleRepository.GetSamplesForPeriodAsync(LocalStart, LocalEnd, SelectedSensor);
             var stats = await _sampleRepository.GetStatsForPeriodAsync(LocalStart, LocalEnd);
 
@@ -68,6 +89,7 @@ public partial class HistoryViewModel : ViewModelBase
             {
                 Stats.Add(stat);
             }
+            UpdateSelectedStats();
             List<DateTimePoint> timePoints = new();
             foreach (var sample in samples)
             {
@@ -80,15 +102,32 @@ public partial class HistoryViewModel : ViewModelBase
             Series.Clear();
             Series.Add(lineSeries);
 
-        } catch(Exception ex) {
+        }
+        catch (Exception ex)
+        {
             ErrorMessage = $"Could not fetch data from the database: {ex.Message}";
-        } finally {
+        }
+        finally
+        {
             IsLoading = false;
         }
     }
 
+    partial void OnSelectedSensorChanged(string value) {
+        UpdateSelectedStats();
+    }
+
+
     private bool CanLoad()
     {
-        return Start < End;
+        if (DateStart.HasValue && DateEnd.HasValue && TimeStart.HasValue && TimeEnd.HasValue)
+        {
+            return Start < End;
+        }
+        return false;
+    }
+
+    private void UpdateSelectedStats() {
+                    SelectedStats = Stats.FirstOrDefault(s => s.SensorCode == SelectedSensor);
     }
 }

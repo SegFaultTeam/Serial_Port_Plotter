@@ -37,6 +37,11 @@ public class SampleRecorder {
 
     private async Task RunAsync()
     {
+        try {
+            await _sampleRepository.CreateDatabaseAsync();
+        } catch(Exception ex) {
+            ErrorOccurred?.Invoke(ex);
+        }
         while (await _channel.Reader.WaitToReadAsync())
         {
             List<Sample> samples = new();

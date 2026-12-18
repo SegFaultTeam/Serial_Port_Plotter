@@ -29,16 +29,14 @@ public partial class MainViewModel : ViewModelBase
     private readonly ConcurrentQueue<(double Time, Sample Sample)> _queue = new();
     private readonly DispatcherTimer _timer;
     private readonly PicoDevice _device;
+    private readonly SampleRecorder _recorder;
     private readonly Dictionary<string, SensorViewModel> _sensors = new();
     private readonly Stopwatch _clock = new();
-    public HistoryViewModel HistoryViewModel { get; }
+    public HistoryViewModel History { get; }
     public ObservableCollection<string> AvailablePorts { get; } = new();
     [ObservableProperty]
     private string _selectedPort = "";
 
-    [ObservableProperty]
-
-    private bool _isHistoricMode;
 
     [ObservableProperty]
     private string _baudRateInput = "";
@@ -88,15 +86,17 @@ public partial class MainViewModel : ViewModelBase
     };
     // Constructor
 
-    public MainViewModel(PicoDevice picoDevice, HistoryViewModel historyViewModel)
+    public MainViewModel(PicoDevice picoDevice, HistoryViewModel historyViewModel, SampleRecorder sampleRecorder)
     {
         ArgumentNullException.ThrowIfNull(picoDevice);
         ArgumentNullException.ThrowIfNull(historyViewModel);
+        ArgumentNullException.ThrowIfNull(sampleRecorder);
         _device = picoDevice;
         _device.ErrorOccurred += OnConnectionError;
         _device.SampleReceived += OnSampleReceived;
-
-        HistoryViewModel = historyViewModel;
+        _recorder = sampleRecorder;
+        _recorder.ErrorOccurred += OnConnectionError;
+        History = historyViewModel;
 
         RefreshPorts();
         _timer = new();

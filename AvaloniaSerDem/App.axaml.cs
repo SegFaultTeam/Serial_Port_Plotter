@@ -25,9 +25,10 @@ public partial class App : Application
         serviceDescriptors.AddSingleton<PicoDevice>();
         serviceDescriptors.AddSingleton<MainViewModel>();
         serviceDescriptors.AddSingleton<HistoryViewModel>();
+        serviceDescriptors.AddSingleton<SampleRecorder>();
+       // serviceDescriptors.AddSingleton<ISampleRepository>();
         var provider = serviceDescriptors.BuildServiceProvider();
         serviceProvider = provider;
-        // add 2 recorders !
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.MainWindow = new MainWindow
@@ -36,6 +37,8 @@ public partial class App : Application
             };
 
             desktop.Exit += OnExit;
+
+            provider.GetRequiredService<SampleRecorder>().Start();
         }
 
         base.OnFrameworkInitializationCompleted();
