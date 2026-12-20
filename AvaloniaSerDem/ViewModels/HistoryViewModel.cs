@@ -17,35 +17,12 @@ public partial class HistoryViewModel : ViewModelBase
 {
     private readonly ISampleRepository _sampleRepository;
 
-    [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(LoadCommand))]
-    private DateTime? _dateStart = DateTime.Today;
-
-    [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(LoadCommand))]
-    private DateTime? _dateEnd = DateTime.Today;
-
-
-
-    [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(LoadCommand))]
-    private TimeSpan? _timeStart = DateTime.Now.TimeOfDay - TimeSpan.FromHours(1);
-
-    [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(LoadCommand))]
-    private TimeSpan? _timeEnd = DateTime.Now.TimeOfDay;
-
-    public DateTime Start  => DateStart.Value.Date + TimeStart.Value;
-    public DateTime End => DateEnd.Value.Date + TimeEnd.Value;
-
-
     public IReadOnlyList<string> Sensors { get; } = new string[] { "L", "T", "U" };
-    [ObservableProperty]
 
+    [ObservableProperty]
     private string _selectedSensor = "L";
 
     [ObservableProperty]
-
     private bool _isLoading;
 
     [ObservableProperty]
@@ -56,12 +33,30 @@ public partial class HistoryViewModel : ViewModelBase
     [ObservableProperty]
     private SensorStatistics? _selectedStats;
 
-    public Axis[] XAxes { get; } = new Axis[] { new DateTimeAxis(TimeSpan.FromMinutes(1), (DateTime date) => date.ToString("HH:mm:ss")) };
+    //public Axis[] XAxes { get; } = new Axis[] { new DateTimeAxis(TimeSpan.FromMinutes(1), (DateTime date) => date.ToString("HH:mm:ss")) };
 
     public ObservableCollection<SensorStatistics> Stats { get; } = new();
-   public ObservableCollection<ISeries> Series{ get; } = new();
+        
+    //CHANGED
+    [ObservableProperty]
+    private string _selectedSensorHIST = "";
 
+    [ObservableProperty] private DateTime _dateFromHIST = DateTime.Today;
+    [ObservableProperty] private TimeOnly _timeFromHIST = new(9, 0);
 
+    [ObservableProperty] private DateTime _dateToHIST = DateTime.Today;
+    [ObservableProperty] private TimeOnly _timeToHIST = new(9, 0);
+    public ObservableCollection<string> SensorsListHIST { get; } = new();
+
+    [ObservableProperty] private int _ammSamplesHIST = 0;
+    public ObservableCollection<ISeries> SeriesHIST{ get; } = new();
+
+    private bool _isConnectedHIST = false;
+
+    [ObservableProperty]
+    private string _statusConnectionsHIST = "Disconnected";
+
+    
 
 
     public HistoryViewModel(ISampleRepository sampleRepository)
@@ -75,8 +70,8 @@ public partial class HistoryViewModel : ViewModelBase
     {
         IsLoading = true;
         ErrorMessage = null;
-        var LocalStart = Start.ToUniversalTime();
-        var LocalEnd = End.ToUniversalTime();
+        var LocalStart = (DateFromHIST.Date + TimeFromHIST.ToTimeSpan()).ToUniversalTime();
+        var LocalEnd = (DateToHIST.Date + TimeToHIST.ToTimeSpan()).ToUniversalTime();
 
         try
         {
@@ -95,12 +90,11 @@ public partial class HistoryViewModel : ViewModelBase
             {
                 timePoints.Add(new DateTimePoint(sample.Time.ToLocalTime(), sample.Value));
             }
-
             LineSeries<DateTimePoint> lineSeries = new();
             lineSeries.Values = timePoints;
             lineSeries.GeometrySize = 0;
-            Series.Clear();
-            Series.Add(lineSeries);
+            SeriesHIST.Clear();
+            SeriesHIST.Add(lineSeries);
 
         }
         catch (Exception ex)
@@ -120,9 +114,9 @@ public partial class HistoryViewModel : ViewModelBase
 
     private bool CanLoad()
     {
-        if (DateStart.HasValue && DateEnd.HasValue && TimeStart.HasValue && TimeEnd.HasValue)
+        if (DateFromHIST < DateToHIST || (TimeFromHIST < TimeToHIST && DateFromHIST == DateToHIST))
         {
-            return Start < End;
+            return true;
         }
         return false;
     }
