@@ -25,36 +25,29 @@ public partial class HistoryViewModel : ViewModelBase
     [ObservableProperty]
     private bool _isLoading;
 
-    [ObservableProperty]
-
-    private string? _errorMessage;
+     public event Action<string>? ErrorOccurred;
 
 
     [ObservableProperty]
     private SensorStatistics? _selectedStats;
 
-    //public Axis[] XAxes { get; } = new Axis[] { new DateTimeAxis(TimeSpan.FromMinutes(1), (DateTime date) => date.ToString("HH:mm:ss")) };
+    public Axis[] XAxes { get; } = new Axis[] { new DateTimeAxis(TimeSpan.FromMinutes(1), (DateTime date) => date.ToString("HH:mm:ss")) };
 
     public ObservableCollection<SensorStatistics> Stats { get; } = new();
-        
-    //CHANGED
-    [ObservableProperty]
-    private string _selectedSensorHIST = "";
 
+    [NotifyCanExecuteChangedFor(nameof(LoadCommand))]
     [ObservableProperty] private DateTime _dateFromHIST = DateTime.Today;
+    [NotifyCanExecuteChangedFor(nameof(LoadCommand))]
     [ObservableProperty] private TimeOnly _timeFromHIST = new(9, 0);
 
+    [NotifyCanExecuteChangedFor(nameof(LoadCommand))]
     [ObservableProperty] private DateTime _dateToHIST = DateTime.Today;
-    [ObservableProperty] private TimeOnly _timeToHIST = new(9, 0);
-    public ObservableCollection<string> SensorsListHIST { get; } = new();
 
-    [ObservableProperty] private int _ammSamplesHIST = 0;
+    [NotifyCanExecuteChangedFor(nameof(LoadCommand))]
+    [ObservableProperty] private TimeOnly _timeToHIST = new(9, 0);
+
     public ObservableCollection<ISeries> SeriesHIST{ get; } = new();
 
-    private bool _isConnectedHIST = false;
-
-    [ObservableProperty]
-    private string _statusConnectionsHIST = "Disconnected";
 
     
 
@@ -69,7 +62,6 @@ public partial class HistoryViewModel : ViewModelBase
     private async Task LoadAsync()
     {
         IsLoading = true;
-        ErrorMessage = null;
         var LocalStart = (DateFromHIST.Date + TimeFromHIST.ToTimeSpan()).ToUniversalTime();
         var LocalEnd = (DateToHIST.Date + TimeToHIST.ToTimeSpan()).ToUniversalTime();
 
@@ -99,7 +91,7 @@ public partial class HistoryViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            ErrorMessage = $"Could not fetch data from the database: {ex.Message}";
+            ErrorOccurred?.Invoke($"Could not fetch data from the database: {ex.Message}");
         }
         finally
         {

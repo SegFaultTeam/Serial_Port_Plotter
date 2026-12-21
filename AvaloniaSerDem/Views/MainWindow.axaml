@@ -88,11 +88,11 @@
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="4">
                 <TextBlock Text="Database: " VerticalAlignment="Center"/>
-                <TextBlock Text="{Binding History.StatusConnectionsHIST}" VerticalAlignment="Center" Foreground="#AD62FD"/>
+                <TextBlock Text="{Binding DatabaseStatus}" VerticalAlignment="Center" Foreground="#AD62FD"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="4">
                 <TextBlock Text="Saved:" VerticalAlignment="Center"/>
-                <TextBlock Text="{Binding History.AmmSamplesHIST, StringFormat='{}{0} samples'}" VerticalAlignment="Center" Foreground="#AD62FD"/>
+                <TextBlock Text="{Binding SavedSamples, StringFormat='{}{0} samples'}" VerticalAlignment="Center" Foreground="#AD62FD"/>
             </StackPanel>
         </StackPanel>
         

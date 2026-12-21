@@ -141,9 +141,12 @@ public partial class MainViewModel : ViewModelBase
             StatusConnections = "Connection lost";
             Task.Run(() => _device.Disconnect());
         });
-
     }
 
+    private void OnHistoryError(string str)
+    {
+        ErrorMessage = str;
+    }
     private void BuildSensors(IReadOnlyList<string> codes) {
         foreach (var sensor in _sensors.Values)
         {

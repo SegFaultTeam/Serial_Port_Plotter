@@ -95,9 +95,10 @@ public partial class MainViewModel : ViewModelBase
         _device.ErrorOccurred += OnConnectionError;
         _device.SampleReceived += OnSampleReceived;
         _recorder = sampleRecorder;
-        _recorder.ErrorOccurred += OnConnectionError;
+        _recorder.ErrorOccurred += OnDBError;
+        _recorder.SuccsessOccured += OnDBSuccsess;
         History = historyViewModel;
-
+        History.ErrorOccurred += OnHistoryError;
         RefreshPorts();
         _timer = new();
         _timer.Interval = TimeSpan.FromMilliseconds(TIMER_INTERVAL_MS);
