@@ -103,7 +103,6 @@ public partial class MainViewModel : ViewModelBase
         _timer = new();
         _timer.Interval = TimeSpan.FromMilliseconds(TIMER_INTERVAL_MS);
         _timer.Tick += OnTick;
-
     }
 
 

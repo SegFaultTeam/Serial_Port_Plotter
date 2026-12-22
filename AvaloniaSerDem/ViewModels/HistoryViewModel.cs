@@ -17,10 +17,10 @@ public partial class HistoryViewModel : ViewModelBase
 {
     private readonly ISampleRepository _sampleRepository;
 
-    public IReadOnlyList<string> Sensors { get; } = new string[] { "L", "T", "U" };
+    public ObservableCollection<string> Sensors { get;} = new();
 
     [ObservableProperty]
-    private string _selectedSensor = "L";
+    private string _selectedSensor = "";
 
     [ObservableProperty]
     private bool _isLoading;
@@ -56,6 +56,26 @@ public partial class HistoryViewModel : ViewModelBase
     {
         ArgumentNullException.ThrowIfNull(sampleRepository);
         _sampleRepository = sampleRepository;
+    }
+
+    public async Task LoadSensorsAsync()
+    {
+        try
+        {
+            var sensorslist = await _sampleRepository.GetSensorsListAsync();
+            Sensors.Clear();
+            foreach(var Sv in sensorslist){
+                Sensors.Add(Sv);
+            }
+            if(Sensors.Count != 0)
+            {
+                SelectedSensor = Sensors[0];
+            }   
+        }
+        catch(Exception ex)
+        {
+            ErrorOccurred?.Invoke($"Could not fetch SensorsList from the database: {ex.Message}");   
+        }
     }
 
     [RelayCommand(CanExecute = nameof(CanLoad))]
@@ -114,6 +134,6 @@ public partial class HistoryViewModel : ViewModelBase
     }
 
     private void UpdateSelectedStats() {
-                    SelectedStats = Stats.FirstOrDefault(s => s.SensorCode == SelectedSensor);
+                    SelectedStats = Stats.FirstOrDefault(s => s.SensorName == SelectedSensor);
     }
 }

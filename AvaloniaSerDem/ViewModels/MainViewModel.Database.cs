@@ -23,7 +23,8 @@ public partial class MainViewModel : ViewModelBase
     {
         Dispatcher.UIThread.Post(() =>
         {
-            DatabaseStatus = "Connected";
+           DatabaseStatus = "Connected";
+           _ = History.LoadSensorsAsync();
         });
     }
 }
