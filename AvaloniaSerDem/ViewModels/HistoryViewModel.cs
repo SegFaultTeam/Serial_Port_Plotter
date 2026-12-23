@@ -15,9 +15,13 @@ namespace AvaloniaSerDem.ViewModels;
 
 public partial class HistoryViewModel : ViewModelBase
 {
+    private const int MAX_POINTS = 700;
     private readonly ISampleRepository _sampleRepository;
-
     public ObservableCollection<string> Sensors { get;} = new();
+
+
+    [ObservableProperty]
+    private bool _hasNoData = true;
 
     [ObservableProperty]
     private string _selectedSensor = "";
@@ -87,9 +91,15 @@ public partial class HistoryViewModel : ViewModelBase
 
         try
         {
-            var samples = await _sampleRepository.GetSamplesForPeriodAsync(LocalStart, LocalEnd, SelectedSensor);
-            var stats = await _sampleRepository.GetStatsForPeriodAsync(LocalStart, LocalEnd);
-
+            
+            var samples = await Task.Run( async () =>
+            {
+              return await _sampleRepository.GetSamplesForPeriodAsync(LocalStart, LocalEnd, SelectedSensor);
+            });
+            var stats = await Task.Run(async () => 
+            {
+             return await _sampleRepository.GetStatsForPeriodAsync(LocalStart, LocalEnd);
+            });
             Stats.Clear();
 
             foreach (var stat in stats)
@@ -97,14 +107,42 @@ public partial class HistoryViewModel : ViewModelBase
                 Stats.Add(stat);
             }
             UpdateSelectedStats();
+
             List<DateTimePoint> timePoints = new();
+            int groupSize = Math.Max(1, (int)Math.Ceiling((double)samples.Count / MAX_POINTS));
+            double groupSum = 0;
+            int groupCount = 0;
+            DateTime groupStart = default;
+            if(samples.Count > 0) HasNoData = false;
+            else HasNoData = true;
             foreach (var sample in samples)
             {
-                timePoints.Add(new DateTimePoint(sample.Time.ToLocalTime(), sample.Value));
+                if (groupCount == 0)
+                {
+                    groupStart = sample.Time;
+                }
+
+                groupSum += sample.Value;
+                groupCount++;
+
+                if (groupCount == groupSize)
+                {
+                    timePoints.Add(new DateTimePoint(groupStart.ToLocalTime(), groupSum / groupCount));
+                    groupSum = 0;
+                    groupCount = 0;
+                }
             }
+
+            if (groupCount > 0)
+            {
+                timePoints.Add(new DateTimePoint(groupStart.ToLocalTime(), groupSum / groupCount));
+            }
+
             LineSeries<DateTimePoint> lineSeries = new();
             lineSeries.Values = timePoints;
             lineSeries.GeometrySize = 0;
+            lineSeries.Fill = null;
+            lineSeries.LineSmoothness = 0;
             SeriesHIST.Clear();
             SeriesHIST.Add(lineSeries);
 
@@ -121,6 +159,8 @@ public partial class HistoryViewModel : ViewModelBase
 
     partial void OnSelectedSensorChanged(string value) {
         UpdateSelectedStats();
+        LoadCommand.CanExecute(null);
+        LoadCommand.Execute(null);
     }
 
 

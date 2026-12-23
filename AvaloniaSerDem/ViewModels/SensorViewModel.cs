@@ -30,8 +30,8 @@ public partial class SensorViewModel : ObservableObject
             Name = name,
 
             GeometrySize = 0,
-            Fill = null,
             IsVisible = IsSelected,
+            Fill = null,
             LineSmoothness = 0,
             Stroke = new SolidColorPaint(color)
             {

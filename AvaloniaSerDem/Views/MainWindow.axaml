@@ -96,10 +96,6 @@
                 <TextBlock Text="Database: " VerticalAlignment="Center"/>
                 <TextBlock Text="{Binding DatabaseStatus}" VerticalAlignment="Center" Foreground="#AD62FD"/>
             </StackPanel>
-            <StackPanel Orientation="Horizontal" Spacing="4">
-                <TextBlock Text="Saved:" VerticalAlignment="Center"/>
-                <TextBlock Text="{Binding SavedSamples, StringFormat='{}{0} samples'}" VerticalAlignment="Center" Foreground="#AD62FD"/>
-            </StackPanel>
         </StackPanel>
         
         <TabControl >
@@ -115,7 +111,7 @@
                     </Border> 
                     <!-- Chart -->
                     <Border DockPanel.Dock="Left" BorderBrush="#C9B3E6" BorderThickness="1" CornerRadius="10">
-                        <lvc:CartesianChart Series="{Binding Series}" />
+                        <lvc:CartesianChart Series="{Binding Series}" />                            
                     </Border>
                 </DockPanel>
             </TabItem>
@@ -183,7 +179,7 @@
                             <TextBlock Text="Statistics" FontWeight="Bold" FontSize="21" HorizontalAlignment="Left" DockPanel.Dock="Top" />
                             <Border Width="215" Height="300" BorderThickness="1" CornerRadius="10" BorderBrush="#C9B3E6" Padding="10">
                                 <StackPanel Orientation="Vertical" Spacing="20" HorizontalAlignment="Center" Width="200">
-                                    <TextBlock Text="{Binding History.SelectedStats.SensorName}" Foreground="#AD62FD" FontSize="19" HorizontalAlignment="Left" />
+                                    <TextBlock Text="{Binding History.SelectedStats.SensorName}" Foreground="#AD62FD" FontSize="23" HorizontalAlignment="Left" />
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="Count" Foreground="Gray" HorizontalAlignment="Left" Width="80" FontSize="18" />
                                         <TextBlock Text="{Binding History.SelectedStats.Count}" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
@@ -200,6 +196,7 @@
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="Avg" Foreground="Gray" HorizontalAlignment="Left" Width="80" FontSize="18"/>
+                                        <TextBlock Text="{Binding History.SelectedStats.Avg, StringFormat='{}{0:F1}'}" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
                                         <TextBlock Text="{Binding History.SelectedStats.Unit}" HorizontalAlignment="Right" FontSize="18" Foreground="#BF86FC"/>
                                     </StackPanel>
                                 </StackPanel>
@@ -207,7 +204,10 @@
                         </StackPanel>
                     </Border> 
                     <Border DockPanel.Dock="Left" BorderBrush="#C9B3E6" BorderThickness="1" CornerRadius="10">
-                        <lvc:CartesianChart Series="{Binding History.SeriesHIST}" />
+                        <Grid>
+                            <lvc:CartesianChart Series="{Binding History.SeriesHIST}" XAxes="{Binding History.XAxes}" />
+                            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="45" Foreground="Gray" Text="NO DATA FOUND." IsVisible="{Binding History.HasNoData}" />
+                        </Grid>
                     </Border>
                 </DockPanel>
             </TabItem>
