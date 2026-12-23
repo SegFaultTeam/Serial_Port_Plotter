@@ -26,7 +26,7 @@ public partial class App : Application
         serviceDescriptors.AddSingleton<MainViewModel>();
         serviceDescriptors.AddSingleton<HistoryViewModel>();
         serviceDescriptors.AddSingleton<SampleRecorder>();
-        serviceDescriptors.AddSingleton<SqlSampleRepository>();
+        serviceDescriptors.AddSingleton<ISampleRepository, SqlSampleRepository>();
         var provider = serviceDescriptors.BuildServiceProvider();
         serviceProvider = provider;
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

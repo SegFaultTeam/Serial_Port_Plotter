@@ -44,7 +44,7 @@ public partial class HistoryViewModel : ViewModelBase
     [ObservableProperty] private DateTime _dateToHIST = DateTime.Today;
 
     [NotifyCanExecuteChangedFor(nameof(LoadCommand))]
-    [ObservableProperty] private TimeOnly _timeToHIST = new(9, 0);
+    [ObservableProperty] private TimeOnly _timeToHIST = new(10, 0);
 
     public ObservableCollection<ISeries> SeriesHIST{ get; } = new();
 
