@@ -15,7 +15,7 @@ namespace AvaloniaSerDem.ViewModels;
 
 public partial class HistoryViewModel : ViewModelBase
 {
-    private const int MAX_POINTS = 700;
+    private const int MAX_POINTS = 200;
     private readonly ISampleRepository _sampleRepository;
     public ObservableCollection<string> Sensors { get;} = new();
 
